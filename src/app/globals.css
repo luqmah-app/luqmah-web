@@ -3,6 +3,7 @@
 :root {
   color-scheme: light;
   --sand: #efe6d6;
+  --sand-deep: #e4d7c0;
   --panel: #fffcf5;
   --ink: #2b2621;
   --teal: #3d6b63;
@@ -19,6 +20,7 @@
   :root {
     color-scheme: dark;
     --sand: #1e1b17;
+    --sand-deep: #27231e;
     --panel: #2a2621;
     --ink: #efe6d6;
     --teal: #7fb3a8;
@@ -34,6 +36,7 @@
 
 @theme inline {
   --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-teal: var(--teal);
