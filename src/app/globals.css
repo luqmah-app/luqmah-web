@@ -47,6 +47,22 @@
   --font-display: var(--font-gloock);
   --font-sans: var(--font-archivo);
   --font-arabic: var(--font-reem-kufi);
+
+  --animate-row-in: row-in 240ms ease-out both;
+  --animate-tag-land: tag-land 240ms ease-out both;
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes tag-land {
+    from {
+      opacity: 0;
+      transform: scale(1.25);
+    }
+  }
 }
 
 body {
