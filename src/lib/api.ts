@@ -7,9 +7,9 @@ export class ApiError extends Error {
   }
 }
 
-let onUnauthorized: () => void = () => {};
+let onUnauthorized: (status: number) => void = () => {};
 
-export function setUnauthorizedHandler(fn: () => void): void {
+export function setUnauthorizedHandler(fn: (status: number) => void): void {
   onUnauthorized = fn;
 }
 
@@ -52,7 +52,7 @@ export async function apiFetch<T>(
     // plain-text body (e.g. "Reply rejected"): keep the raw text
   }
 
-  if (res.status === 401 || res.status === 403) onUnauthorized();
+  if (res.status === 401 || res.status === 403) onUnauthorized(res.status);
 
   if (!res.ok) {
     const msg =
