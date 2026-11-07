@@ -14,7 +14,7 @@ describe("SiteFooter", () => {
 describe("SiteHeader", () => {
   it("has public links and no admin link", () => {
     render(<SiteHeader />);
-    expect(screen.getByRole("link", { name: "How verdicts work" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "How verdicts work" })).toHaveAttribute("href", "/how-verdicts-work");
     expect(screen.getByRole("link", { name: "Privacy" })).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs.some((h) => h?.startsWith("/admin"))).toBe(false);

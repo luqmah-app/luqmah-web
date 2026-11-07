@@ -1,3 +1,4 @@
+// Parent must be `relative`: this SVG is absolute inset-0 -z-10.
 export function Lattice() {
   return (
     <svg

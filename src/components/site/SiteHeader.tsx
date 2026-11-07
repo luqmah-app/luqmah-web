@@ -12,7 +12,7 @@ export function SiteHeader() {
           <Logo />
         </Link>
         <div className="flex gap-5 font-sans text-sm">
-          <Link href="/how-it-works" className="hover:underline">
+          <Link href="/how-verdicts-work" className="hover:underline">
             How verdicts work
           </Link>
           <Link href="/privacy" className="hover:underline">
