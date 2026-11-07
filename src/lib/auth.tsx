@@ -112,10 +112,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (userIdRef.current !== session.user.id) return; // signed out meanwhile
         setState({ status: "signedIn", token: tokenRef.current, me, error: null });
       } catch (e) {
-        if (!isAuthFailure(e)) {
-          setState((s) => ({ ...s, error: "Could not reach the server. Try again." }));
+        if (isAuthFailure(e)) {
+          await signOut();
+          return;
         }
-        await signOut();
+        // Backend blip: keep the Supabase session (a recovery session must survive it).
+        // Clearing the user id lets the next sign-in or auth event retry the load.
+        userIdRef.current = null;
+        setState({
+          status: "signedOut",
+          token: null,
+          me: null,
+          error: "Could not reach the server. Try again.",
+        });
       }
     }
 

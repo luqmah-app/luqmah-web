@@ -83,10 +83,10 @@ vi.mock("./supabase", () => ({
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 
 function Probe() {
-  const { status, me } = useAuth();
+  const { status, me, error } = useAuth();
   return (
     <p>
-      {status}:{me?.role ?? "-"}
+      {status}:{me?.role ?? "-"}:{error ?? "-"}
     </p>
   );
 }
@@ -103,7 +103,7 @@ describe("AuthProvider", () => {
         <Probe />
       </AuthProvider>,
     );
-    expect(await screen.findByText("signedIn:ADMIN")).toBeInTheDocument();
+    expect(await screen.findByText("signedIn:ADMIN:-")).toBeInTheDocument();
     expect(fetchMock.mock.calls[0][0]).toMatch(/\/api\/auth\/sync$/);
     expect(fetchMock.mock.calls[0][1].method).toBe("POST");
     expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe("Bearer tok");
@@ -117,8 +117,25 @@ describe("AuthProvider", () => {
         <Probe />
       </AuthProvider>,
     );
-    expect(await screen.findByText("signedOut:-")).toBeInTheDocument();
+    expect(await screen.findByText("signedOut:-:-")).toBeInTheDocument();
     expect(sbSignOut).toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["a network error", () => Promise.reject(new TypeError("Failed to fetch"))],
+    ["a 500", () => Promise.resolve(json({ error: "An unexpected error occurred" }, 500))],
+  ])("keeps the Supabase session when sync fails with %s", async (_name, sync) => {
+    fetchMock.mockImplementationOnce(sync);
+    render(
+      <AuthProvider>
+        <Probe />
+      </AuthProvider>,
+    );
+    expect(
+      await screen.findByText("signedOut:-:Could not reach the server. Try again."),
+    ).toBeInTheDocument();
+    expect(sbSignOut).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
