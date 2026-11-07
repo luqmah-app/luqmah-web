@@ -54,7 +54,7 @@ describe("apiFetch", () => {
 
   it("throws ApiError with the backend error message", async () => {
     fetchMock.mockResolvedValue(json({ error: "Product not found" }, 404));
-    const err = await apiFetch("/x", { token: "t" }).catch((e: ApiError) => e);
+    const err = await apiFetch<never>("/x", { token: "t" }).catch((e: ApiError) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect(err.status).toBe(404);
     expect(err.message).toBe("Product not found");
@@ -62,7 +62,7 @@ describe("apiFetch", () => {
 
   it("uses a generic message for non-JSON error bodies", async () => {
     fetchMock.mockResolvedValue(new Response("boom", { status: 500 }));
-    const err = await apiFetch("/x", { token: "t" }).catch((e: ApiError) => e);
+    const err = await apiFetch<never>("/x", { token: "t" }).catch((e: ApiError) => e);
     expect(err.message).toBe("Request failed (500)");
   });
 
@@ -70,7 +70,7 @@ describe("apiFetch", () => {
     const handler = vi.fn();
     setUnauthorizedHandler(handler);
     fetchMock.mockResolvedValue(new Response(null, { status: 403 }));
-    const err = await apiFetch("/x", { token: "t" }).catch((e: ApiError) => e);
+    const err = await apiFetch<never>("/x", { token: "t" }).catch((e: ApiError) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect(err.status).toBe(403);
     expect(err.message).toBe("Request failed (403)");
