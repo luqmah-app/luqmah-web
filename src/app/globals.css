@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #efe6d6;
+  --panel: #fffcf5;
+  --ink: #2b2621;
+  --teal: #3d6b63;
+  --gold: #a98b57;
+  --halal: #2a6e5b;
+  --halal-bg: #ddede6;
+  --doubt: #b4472e;
+  --doubt-bg: #f7e3d3;
+  --haram: #7a1f1a;
+  --haram-bg: #f1d9d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sand: #1e1b17;
+    --panel: #2a2621;
+    --ink: #efe6d6;
+    --teal: #7fb3a8;
+    --gold: #a98b57;
+    --halal: #6fbfa5;
+    --halal-bg: #1f3a33;
+    --doubt: #e08a6e;
+    --doubt-bg: #3a2419;
+    --haram: #c9564d;
+    --haram-bg: #3a1a18;
+  }
+}
+
+@theme inline {
+  --color-sand: var(--sand);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-halal: var(--halal);
+  --color-halal-bg: var(--halal-bg);
+  --color-doubt: var(--doubt);
+  --color-doubt-bg: var(--doubt-bg);
+  --color-haram: var(--haram);
+  --color-haram-bg: var(--haram-bg);
+  --font-display: var(--font-gloock);
+  --font-sans: var(--font-archivo);
+  --font-arabic: var(--font-reem-kufi);
+}
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
