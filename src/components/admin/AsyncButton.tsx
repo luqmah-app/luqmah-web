@@ -12,10 +12,13 @@ export function AsyncButton({
   onClick,
   children,
   className = "",
+  disabled = false,
 }: {
   onClick: () => Promise<void>;
   children: ReactNode;
   className?: string;
+  /** Disabled from outside, e.g. while a sibling action in the same row is pending. */
+  disabled?: boolean;
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +44,7 @@ export function AsyncButton({
       <button
         type="button"
         onClick={run}
-        disabled={pending}
+        disabled={pending || disabled}
         className={`rounded-sm border border-ink/30 px-3 py-1.5 font-sans text-sm font-semibold disabled:opacity-50 ${className}`}
       >
         {children}

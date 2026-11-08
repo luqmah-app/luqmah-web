@@ -58,7 +58,9 @@ export async function apiFetch<T>(
     const msg =
       parsed && typeof parsed === "object" && "error" in parsed
         ? String((parsed as { error: unknown }).error)
-        : `Request failed (${res.status})`;
+        : typeof parsed === "string" && parsed
+          ? parsed
+          : `Request failed (${res.status})`;
     throw new ApiError(res.status, msg);
   }
   return parsed as T;

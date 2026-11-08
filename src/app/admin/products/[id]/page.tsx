@@ -39,6 +39,7 @@ export default function ProductPage() {
   const [status, setStatus] = useState("");
   const [reason, setReason] = useState("");
   const [invalid, setInvalid] = useState(false);
+  const [reloadFailed, setReloadFailed] = useState(false);
 
   const fetchAll = useCallback(
     () =>
@@ -68,13 +69,20 @@ export default function ProductPage() {
       return;
     }
     setInvalid(false);
+    setReloadFailed(false);
     await apiFetch(`/api/verdict/override/${id}`, {
       token: token!,
       method: "POST",
       query: { newStatus: status, reason: reason.trim() },
     });
+    setStatus("");
     setReason("");
-    apply(await fetchAll());
+    // The override is saved by now: a failed reload must not read as a failed override.
+    try {
+      apply(await fetchAll());
+    } catch {
+      setReloadFailed(true);
+    }
   }
 
   return (
@@ -134,6 +142,11 @@ export default function ProductPage() {
               {invalid && (
                 <p role="alert" className="mt-2 text-xs text-haram">
                   Choose a status and enter a reason
+                </p>
+              )}
+              {reloadFailed && (
+                <p role="alert" className="mt-2 text-xs text-haram">
+                  Saved; reload failed
                 </p>
               )}
             </section>

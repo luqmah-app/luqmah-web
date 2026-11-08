@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { PendingReply, ProductStatus } from "@/lib/types";
@@ -27,10 +27,22 @@ function ReplyRow({
 }) {
   const [status, setStatus] = useState<ProductStatus>(initialChoice(reply));
   const [reason, setReason] = useState("");
+  // One action at a time per row: the backend has no lock against a second approve or reject.
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false); // blocks a sibling click before React re-renders
   const base = `/api/admin/replies/${reply.replyId}`;
+  const hasSuggestion = !!reply.suggestedStatus && reply.suggestedStatus !== "UNKNOWN";
 
   async function post(path: string, query?: Record<string, string | undefined>) {
-    await apiFetch(`${base}/${path}`, { token, method: "POST", query });
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      await apiFetch(`${base}/${path}`, { token, method: "POST", query });
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
     onDone();
   }
 
@@ -67,12 +79,18 @@ function ReplyRow({
       <p className="mt-1 whitespace-pre-wrap text-sm break-words">{reply.body}</p>
 
       <div className="mt-4 flex flex-wrap items-start gap-2">
-        {reply.suggestedStatus && (
-          <AsyncButton onClick={() => post("approve")} className="bg-teal text-panel">
+        {hasSuggestion && (
+          <AsyncButton
+            onClick={() => post("approve")}
+            disabled={busy}
+            className="bg-teal text-panel"
+          >
             Approve suggestion
           </AsyncButton>
         )}
-        <AsyncButton onClick={() => post("reject")}>Reject</AsyncButton>
+        <AsyncButton onClick={() => post("reject")} disabled={busy}>
+          Reject
+        </AsyncButton>
       </div>
 
       <div className="mt-4 flex flex-wrap items-end gap-2">
@@ -100,6 +118,7 @@ function ReplyRow({
         </label>
         <AsyncButton
           onClick={() => post("approve", { status, reason: reason.trim() || undefined })}
+          disabled={busy}
         >
           Approve with this status
         </AsyncButton>

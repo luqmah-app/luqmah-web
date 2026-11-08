@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/lib/api";
 import NoReplyPage from "./page";
 
 const apiFetch = vi.fn();
@@ -47,5 +48,22 @@ describe("NoReplyPage", () => {
     render(<NoReplyPage />);
     expect(screen.getByText("You don't have access")).toBeInTheDocument();
     expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it("removes the row after a successful resend so it cannot be re-sent", async () => {
+    apiFetch.mockResolvedValueOnce(rows).mockResolvedValueOnce("ok");
+    render(<NoReplyPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Resend" }));
+    await waitFor(() => expect(screen.queryByText("Gummy Bears")).toBeNull());
+    expect(screen.queryByRole("button", { name: "Resend" })).toBeNull();
+    expect(screen.getByText("Nothing waiting")).toBeInTheDocument();
+  });
+
+  it("keeps the row and shows the error when the resend fails", async () => {
+    apiFetch.mockResolvedValueOnce(rows).mockRejectedValueOnce(new ApiError(502, "bad gateway"));
+    render(<NoReplyPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Resend" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Email failed to send");
+    expect(screen.getByText("Gummy Bears")).toBeInTheDocument();
   });
 });

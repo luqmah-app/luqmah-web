@@ -32,6 +32,7 @@ export default function NoReplyPage() {
       if (e instanceof ApiError && e.status === 502) throw new ApiError(502, "Email failed to send");
       throw e;
     }
+    setRows((r) => (r ? r.filter((x) => x.productId !== id) : r));
   }
 
   if (!allowed) return <p className="font-sans">You don&apos;t have access</p>;

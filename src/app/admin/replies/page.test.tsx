@@ -136,4 +136,41 @@ describe("RepliesPage", () => {
     expect(btn).toBeEnabled();
     expect(screen.getByText("Gummy Bears")).toBeInTheDocument();
   });
+
+  it("disables the row's other actions while one is pending", async () => {
+    let resolve!: (v: unknown) => void;
+    apiFetch
+      .mockResolvedValueOnce([reply()])
+      .mockReturnValueOnce(new Promise((r) => (resolve = r)));
+    render(<RepliesPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Reject" }));
+    const approve = screen.getByRole("button", { name: "Approve suggestion" });
+    const approveWith = screen.getByRole("button", { name: "Approve with this status" });
+    expect(approve).toBeDisabled();
+    expect(approveWith).toBeDisabled();
+    await userEvent.click(approve);
+    await userEvent.click(approveWith);
+    expect(apiFetch).toHaveBeenCalledTimes(2); // list + one reject
+    await act(async () => resolve("Reply rejected"));
+  });
+
+  it("re-enables the row's actions when the pending one fails", async () => {
+    apiFetch.mockResolvedValueOnce([reply()]).mockRejectedValueOnce(new TypeError("down"));
+    render(<RepliesPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Reject" }));
+    await screen.findByRole("alert");
+    expect(screen.getByRole("button", { name: "Approve suggestion" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Approve with this status" })).toBeEnabled();
+  });
+
+  it.each([
+    ["no suggestion", null],
+    ["an UNKNOWN suggestion", "UNKNOWN" as const],
+  ])("hides Approve suggestion for %s", async (_name, suggestedStatus) => {
+    apiFetch.mockResolvedValue([reply({ suggestedStatus })]);
+    render(<RepliesPage />);
+    await screen.findByRole("button", { name: "Reject" });
+    expect(screen.queryByRole("button", { name: "Approve suggestion" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Approve with this status" })).toBeInTheDocument();
+  });
 });

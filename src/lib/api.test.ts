@@ -60,8 +60,15 @@ describe("apiFetch", () => {
     expect(err.message).toBe("Product not found");
   });
 
-  it("uses a generic message for non-JSON error bodies", async () => {
-    fetchMock.mockResolvedValue(new Response("boom", { status: 500 }));
+  it("uses a plain-text error body as the message", async () => {
+    fetchMock.mockResolvedValue(new Response("Reply already handled", { status: 409 }));
+    const err = await apiFetch<never>("/x", { token: "t" }).catch((e: ApiError) => e);
+    expect(err.status).toBe(409);
+    expect(err.message).toBe("Reply already handled");
+  });
+
+  it("uses a generic message for an empty error body", async () => {
+    fetchMock.mockResolvedValue(new Response("", { status: 500 }));
     const err = await apiFetch<never>("/x", { token: "t" }).catch((e: ApiError) => e);
     expect(err.message).toBe("Request failed (500)");
   });

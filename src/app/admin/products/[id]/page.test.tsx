@@ -115,6 +115,37 @@ describe("ProductPage", () => {
     });
   });
 
+  it("resets the status choice after a successful override", async () => {
+    serve();
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    await screen.findByRole("heading", { name: "Gummy Bears" });
+    await user.selectOptions(screen.getByLabelText("New status"), "HARAM");
+    await user.type(screen.getByLabelText("Reason"), "Pork gelatin confirmed");
+    await user.click(screen.getByRole("button", { name: "Override verdict" }));
+    await waitFor(() => expect(screen.getByLabelText("New status")).toHaveValue(""));
+    expect(screen.getByLabelText("Reason")).toHaveValue("");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows Saved; reload failed, not an override error, when only the reload fails", async () => {
+    serve();
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    await screen.findByRole("heading", { name: "Gummy Bears" });
+    await user.selectOptions(screen.getByLabelText("New status"), "HARAM");
+    await user.type(screen.getByLabelText("Reason"), "Pork gelatin confirmed");
+    apiFetch.mockImplementation(async (path: string) => {
+      if (path === "/api/verdict/override/9") return "ok";
+      throw new TypeError("Failed to fetch");
+    });
+    await user.click(screen.getByRole("button", { name: "Override verdict" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Saved; reload failed");
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.queryByText(/Could not reach the server/)).toBeNull();
+    expect(screen.getByLabelText("New status")).toHaveValue("");
+  });
+
   it("shows Product not found on 404", async () => {
     apiFetch.mockRejectedValue(new ApiError(404, "Product not found"));
     render(<ProductPage />);
