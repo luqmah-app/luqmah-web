@@ -22,7 +22,7 @@ export default function HowVerdictsWork() {
           <p className="mt-5">
             Every ingredient on a product is checked against a list reviewed by Islamic scholars. The
             list decides the verdict, not AI. When a source can&apos;t be confirmed, Luqmah says so
-            and asks the manufacturer.
+            and tries to ask the manufacturer.
           </p>
 
           <h2 className={H2}>The scholar-reviewed list</h2>
@@ -68,6 +68,7 @@ export default function HowVerdictsWork() {
             If any ingredient is HARAM, the product is HARAM. Otherwise, if any ingredient is
             DOUBTFUL, the product is DOUBTFUL. Only when neither applies is the product HALAL.
           </p>
+          <p className="mt-3">If a product has no ingredient list, Luqmah can&apos;t give a verdict.</p>
 
           <h2 className={H2}>Notes on some verdicts</h2>
           <p className="mt-3">
@@ -77,10 +78,10 @@ export default function HowVerdictsWork() {
             followers should take extra care.
           </p>
 
-          <h2 className={H2}>When a product is DOUBTFUL, we ask the manufacturer</h2>
+          <h2 className={H2}>When a product is DOUBTFUL, we try to ask the manufacturer</h2>
           <p className="mt-3">
-            Luqmah emails the manufacturer and asks about the source of each doubtful ingredient, and
-            whether the product is halal certified. Each product is asked about on its own, because
+            Where we can find a contact for the manufacturer, we email them and ask about the source
+            of each doubtful ingredient, and whether the product is halal certified. Each product is asked about on its own, because
             sources can differ between products from the same company.
           </p>
           <p className="mt-3">
@@ -90,7 +91,8 @@ export default function HowVerdictsWork() {
 
           <h2 className={H2}>Verdicts are re-checked</h2>
           <p className="mt-3">
-            Recipes and suppliers change, so verdicts are checked again over time. While a check is
+            Verdicts are checked again over time against the latest list, and manufacturers may be
+            asked again. While a check is
             in progress, the product keeps its last verdict and shows a &ldquo;re-checking&rdquo;
             label.
           </p>

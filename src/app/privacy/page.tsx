@@ -49,11 +49,12 @@ export default function Privacy() {
             <li>
               A random device ID made by the app. We use it only to apply the free limit of 10
               product lookups per day. It is kept in server memory, not in our database, and is
-              cleared when the server restarts.
+              cleared every night and whenever the server restarts.
             </li>
             <li>
               Your IP address, used only to limit requests to 30 per minute. It is also kept only in
-              server memory.
+              server memory, and cleared every night and whenever the server restarts. Our hosting
+              providers may also record IP addresses in their own standard logs.
             </li>
             <li>
               The barcodes you look up. Product information is saved so the next person gets an
@@ -99,6 +100,9 @@ export default function Privacy() {
               <strong>Render:</strong> hosts our server.
             </li>
             <li>
+              <strong>Cloudflare:</strong> network protection and delivery.
+            </li>
+            <li>
               <strong>Resend:</strong> sends emails, such as verdict updates.
             </li>
             <li>
@@ -116,7 +120,11 @@ export default function Privacy() {
 
           <h2 className={H2}>How long we keep it</h2>
           <ul className={LIST}>
-            <li>Device IDs and IP addresses: only in memory, cleared on server restart.</li>
+            <li>
+              Device IDs and IP addresses: only in memory, cleared every night and whenever the
+              server restarts.
+            </li>
+            <li>Push notification ID: until you log out, uninstall the app, or delete your account.</li>
             <li>Account data and lookup history: until you delete your account.</li>
             <li>Product follows: until the verdict changes or you delete your account.</li>
           </ul>
