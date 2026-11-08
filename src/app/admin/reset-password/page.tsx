@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Logo } from "@/components/site/Logo";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 
-const inputClass = "mt-1 w-full border border-ink/25 bg-sand px-3 py-2 focus:border-teal focus:outline-none";
+const inputClass = "mt-1 w-full border border-ink/25 bg-sand px-3 py-2 focus:border-teal focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal";
 const buttonClass = "w-full bg-teal px-4 py-2 font-semibold text-panel disabled:opacity-60";
 
 export default function ResetPasswordPage() {

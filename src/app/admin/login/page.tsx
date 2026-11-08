@@ -7,7 +7,7 @@ import { Logo } from "@/components/site/Logo";
 import { useAuth } from "@/lib/auth";
 import { supabaseConfigured } from "@/lib/supabase";
 
-const inputClass = "mt-1 w-full border border-ink/25 bg-sand px-3 py-2 focus:border-teal focus:outline-none";
+const inputClass = "mt-1 w-full border border-ink/25 bg-sand px-3 py-2 focus:border-teal focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal";
 
 export default function LoginPage() {
   const { status, error, signIn } = useAuth();

@@ -68,7 +68,7 @@ export default function AdminHome() {
             required
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
-            className="mt-1 block w-40 border border-ink/25 bg-panel px-3 py-2 focus:border-teal focus:outline-none"
+            className="mt-1 block w-40 border border-ink/25 bg-panel px-3 py-2 focus:border-teal focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal"
           />
         </label>
         <button type="submit" className="bg-teal px-4 py-2 font-semibold text-panel">

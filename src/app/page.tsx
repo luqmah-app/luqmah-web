@@ -25,7 +25,7 @@ export default function Home() {
             Luqmah checks every ingredient against a scholar-reviewed list and tells you why. When a
             source is unknown, it says DOUBTFUL and asks the manufacturer.
           </p>
-          <div className="mx-1 flex w-fit flex-col items-start gap-3 bg-panel sm:flex-row sm:items-center sm:gap-4 py-[18px] pr-6 pl-[18px] text-lg font-bold text-ink outline-1 outline-offset-4 outline-gold lg:text-[21px]">
+          <div className="mx-1 flex w-fit flex-col items-start gap-3 bg-panel sm:flex-row sm:items-center sm:gap-4 py-[18px] pr-6 pl-[18px] text-lg leading-[1.2] font-bold text-ink outline-1 outline-offset-4 outline-gold lg:text-[21px]">
             <span className="bg-teal px-3 py-2 text-[15px] font-black tracking-[0.08em] whitespace-nowrap text-panel uppercase">
               Coming soon
             </span>

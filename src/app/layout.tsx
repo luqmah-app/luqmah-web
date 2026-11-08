@@ -11,6 +11,7 @@ const gloock = Gloock({
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const reemKufi = Reem_Kufi({

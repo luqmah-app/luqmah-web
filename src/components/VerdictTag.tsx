@@ -18,7 +18,7 @@ export function VerdictTag({
 }) {
   return (
     <span
-      className={`inline-block rounded-sm font-sans font-bold uppercase tracking-wider ${SIZES[size]} ${STYLES[status]}`}
+      className={`inline-block font-sans font-black uppercase tracking-[0.03em] ${SIZES[size]} ${STYLES[status]}`}
     >
       {status}
     </span>
