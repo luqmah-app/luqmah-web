@@ -7,7 +7,8 @@ import { AuthProvider } from "@/lib/auth";
 
 const OPEN_PATHS = ["/admin/login", "/admin/reset-password"];
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+/** Client half of the admin layout: auth context and the sign-in guard. */
+export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
     <AuthProvider>
