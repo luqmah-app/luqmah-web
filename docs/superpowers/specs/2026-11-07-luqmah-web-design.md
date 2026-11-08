@@ -45,7 +45,7 @@ barcode lookup, no public accounts, no history, and no waitlist.
   Supabase on the client, call `POST /api/auth/sync`, then send the Supabase JWT as
   `Authorization: Bearer`. Admin and scholar accounts are made by signing up in the app (or in the
   Supabase dashboard), then given a role. The site has no sign-up page.
-- Light and dark mode. Public pages are mobile-first. Admin pages are desktop-first but must work on
+- Light mode only (changed by Adham on 2026-11-08; dark mode was removed). Public pages are mobile-first. Admin pages are desktop-first but must work on
   a phone.
 - The site never runs AI. Verdicts come from the backend only.
 

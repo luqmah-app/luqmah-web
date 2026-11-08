@@ -14,17 +14,6 @@ colors:
   doubt-bg: "#f7e3d3"
   haram: "#7a1f1a"
   haram-bg: "#f1d9d6"
-  sand-dark: "#1e1b17"
-  sand-deep-dark: "#27231e"
-  panel-dark: "#2a2621"
-  ink-dark: "#efe6d6"
-  teal-dark: "#7fb3a8"
-  halal-dark: "#6fbfa5"
-  halal-bg-dark: "#1f3a33"
-  doubt-dark: "#e08a6e"
-  doubt-bg-dark: "#3a2419"
-  haram-dark: "#e0736a"
-  haram-bg-dark: "#3a1a18"
 typography:
   display:
     fontFamily: "Gloock, Georgia, serif"
@@ -137,7 +126,7 @@ Luqmah's verdict is a label, not a dashboard. The Halal Facts panel borrows the 
 
 The system is flat and typographic. Depth comes from ink rules, gold frames and tonal steps between sand, sand-deep and panel, not from cards with soft shadows. One accent, deep teal, carries the call to action, emphasis words and Arabic. Verdicts are word labels, never color tiles or icons. No heavy ornament: the lattice is a whisper (9% opacity).
 
-Light is the default; dark follows `prefers-color-scheme` and re-keys every token, keeping the same hierarchy. The admin area reuses the same tokens in a plainer register: bordered panels, Archivo text, Gloock headings.
+The site is light only (decided by Adham, 2026-11-08); there is no dark mode. The admin area reuses the same tokens in a plainer register: bordered panels, Archivo text, Gloock headings.
 
 **Key Characteristics:**
 - Label-first: the verdict is a structured document, not a badge on a card.
@@ -151,21 +140,21 @@ Light is the default; dark follows `prefers-color-scheme` and re-keys every toke
 Warm neutrals with a single desaturated teal, plus three verdict hues that are semantic only.
 
 ### Primary
-- **Deep Mosque Teal** (#3d6b63; dark #7fb3a8): the only accent. Emphasis words in the headline, the Coming soon pill, the primary admin button, Arabic script, links, selection and focus ring.
+- **Deep Mosque Teal** (#3d6b63): the only accent. Emphasis words in the headline, the Coming soon pill, the primary admin button, Arabic script, links, selection and focus ring.
 
 ### Secondary
 - **Antique Gold** (#a98b57, same in both themes): framing only. The panel's outline and ring, the Coming soon block outline, the header's 6px bottom rule. Never text, never fill.
 
 ### Neutral
-- **Sand** (#efe6d6; dark #1e1b17): page ground.
-- **Sand Deep** (#e4d7c0; dark #27231e): header band.
-- **Panel** (#fffcf5; dark #2a2621): label, article and admin surfaces.
-- **Ink** (#2b2621; dark #efe6d6): text and heavy rules; hairlines use ink at 15-30% opacity.
+- **Sand** (#efe6d6): page ground.
+- **Sand Deep** (#e4d7c0): header band.
+- **Panel** (#fffcf5): label, article and admin surfaces.
+- **Ink** (#2b2621): text and heavy rules; hairlines use ink at 15-30% opacity.
 
 ### Verdict
-- **Halal Green** (#2a6e5b on #ddede6; dark #6fbfa5 on #1f3a33): HALAL tag.
-- **Clay** (#b4472e on #f7e3d3; dark #e08a6e on #3a2419): DOUBTFUL tag and warning text.
-- **Oxblood** (#7a1f1a, pale #f1d9d6; dark text #e0736a): HARAM tag fill, and error text in admin.
+- **Halal Green** (#2a6e5b on #ddede6): HALAL tag.
+- **Clay** (#b4472e on #f7e3d3): DOUBTFUL tag and warning text.
+- **Oxblood** (#7a1f1a, pale #f1d9d6): HARAM tag fill, and error text in admin.
 
 ### Named Rules
 **The One Accent Rule.** Teal is the only accent. Gold frames; verdict colors mean verdicts; none of them decorate.
@@ -219,7 +208,7 @@ Square and printed. Tags, panels, chips, cards and inputs are 0px radius. Admin 
 Character: a stamped word. Archivo 900 uppercase, 0.03em tracking, square.
 - **HALAL:** halal-bg fill, halal text.
 - **DOUBTFUL:** doubt-bg fill, doubt text, 2px doubt outline.
-- **HARAM:** solid haram fill, panel text (ink text in dark).
+- **HARAM:** solid haram fill, panel text.
 - **UNKNOWN:** sand fill, ink text, 1px ink/30% outline.
 - **Sizes:** sm (12px, 8x2 padding), lg (16px, 16x6 padding).
 
@@ -250,7 +239,7 @@ Primary text link: teal, bold, underlined with 5px offset. Footer and nav links 
 
 ### Do:
 - **Do** express every verdict as the word in a Verdict Tag, with a non-hue cue for DOUBTFUL and HARAM.
-- **Do** use the theme names (`bg-panel`, `text-teal`, `text-halal`, ...); dark mode comes free from the re-keyed variables.
+- **Do** use the theme names (`bg-panel`, `text-teal`, `text-halal`, ...).
 - **Do** frame with rules and outlines: 10px ink bars, gold outline, 6px gold header rule.
 - **Do** keep corners square (0px), 2px at most.
 - **Do** put Arabic in Reem Kufi with `lang="ar" dir="rtl"`, in teal.
@@ -267,4 +256,4 @@ Primary text link: teal, bold, underlined with 5px offset. Footer and nav links 
 
 ## Not canonized
 
-Hard-coded one-offs in `HalalFactsPanel` and `VerdictTag` bypass the tokens: row border `#CFC6B2` (light), HARAM dark fill `dark:bg-[#7a1f1a]`, and the panel shadow's `rgba(60,40,20,.12)`. Gold has no dark variant. Treat these as drift, not palette.
+Hard-coded one-offs in `HalalFactsPanel` and `VerdictTag` bypass the tokens: row border `#CFC6B2` and the panel shadow's `rgba(60,40,20,.12)`. Treat these as drift, not palette.

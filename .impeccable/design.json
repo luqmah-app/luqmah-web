@@ -128,7 +128,7 @@
     ],
     "dos": [
       "Do express every verdict as the word in a Verdict Tag, with a non-hue cue for DOUBTFUL and HARAM.",
-      "Do use the theme names (bg-panel, text-teal, text-halal, ...); dark mode comes free from the re-keyed variables.",
+      "Do use the theme names (bg-panel, text-teal, text-halal, ...).",
       "Do frame with rules and outlines: 10px ink bars, gold outline, 6px gold header rule.",
       "Do keep corners square (0px), 2px at most.",
       "Do put Arabic in Reem Kufi with lang=\"ar\" dir=\"rtl\", in teal.",

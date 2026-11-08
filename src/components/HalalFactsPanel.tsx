@@ -44,7 +44,7 @@ export function HalalFactsPanel({
         {rows.map((row, i) => (
           <li
             key={row.name}
-            className={`flex items-baseline justify-between gap-3 border-b border-[#CFC6B2] dark:border-ink/20 py-2.5 text-base last:border-b-0 sm:text-[22px] ${rowAnim}`}
+            className={`flex items-baseline justify-between gap-3 border-b border-[#CFC6B2] py-2.5 text-base last:border-b-0 sm:text-[22px] ${rowAnim}`}
             style={delay(i)}
           >
             <div className="flex-1 sm:flex">
