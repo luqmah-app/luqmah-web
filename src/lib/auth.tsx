@@ -43,28 +43,39 @@ const isAuthFailure = (e: unknown) =>
   e instanceof ApiError && (e.status === 401 || e.status === 403);
 
 /**
- * The backend answers 403 both for a bad token and for a role check, so a 403 only signs out
- * when GET /api/auth/me also fails. A 401 always signs out. One re-check runs at a time.
+ * The backend answers 403 both for a bad token and for a role check. It also treats an expired
+ * token as anonymous (403), so a 403 first gets a fresh token from Supabase, then re-checks
+ * GET /api/auth/me with it. It signs out only when there is no session or that re-check also
+ * fails with 401/403. A 401 always signs out. One re-check runs at a time.
  */
 export function createUnauthorizedHandler(opts: {
-  getToken: () => string | null;
-  onMe: (me: Me) => void;
+  getFreshToken: () => Promise<string | null>;
+  onRecheck: (token: string, me: Me) => void;
   signOut: () => void;
 }): (status: number) => void {
   let rechecking = false;
   return (status) => {
     // Also swallows the re-check's own 401/403; its catch below decides.
     if (rechecking) return;
-    const token = opts.getToken();
-    if (status === 401 || !token) {
+    if (status === 401) {
       opts.signOut();
       return;
     }
     rechecking = true;
-    apiFetch<Me>("/api/auth/me", { token })
-      .then(opts.onMe, (e) => {
-        if (isAuthFailure(e)) opts.signOut();
+    opts
+      .getFreshToken()
+      .then(async (token) => {
+        if (!token) {
+          opts.signOut();
+          return;
+        }
+        try {
+          opts.onRecheck(token, await apiFetch<Me>("/api/auth/me", { token }));
+        } catch (e) {
+          if (isAuthFailure(e)) opts.signOut();
+        }
       })
+      .catch(() => {}) // getSession failed (network): keep the session, the next call retries
       .finally(() => {
         rechecking = false;
       });
@@ -88,7 +99,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     tokenRef.current = null;
     userIdRef.current = null;
     setState((s) => ({ status: "signedOut", token: null, me: null, error: s.error }));
-    await getSupabase()?.auth.signOut();
+    // Local only: admin accounts are shared with the mobile app, a global sign-out would end it too.
+    await getSupabase()?.auth.signOut({ scope: "local" });
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
@@ -150,8 +162,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setUnauthorizedHandler(
       createUnauthorizedHandler({
-        getToken: () => tokenRef.current,
-        onMe: (me) => setState((s) => (s.status === "signedIn" ? { ...s, me } : s)),
+        // Runs outside onAuthStateChange, so awaiting Supabase here is safe. Refreshes an expired token.
+        getFreshToken: async () =>
+          (await getSupabase()?.auth.getSession())?.data.session?.access_token ?? null,
+        onRecheck: (token, me) => {
+          tokenRef.current = token;
+          setState((s) => (s.status === "signedIn" ? { ...s, token, me } : s));
+        },
         signOut: () => {
           void signOut();
           router.replace("/admin/login");
