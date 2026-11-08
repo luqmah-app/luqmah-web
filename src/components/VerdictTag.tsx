@@ -3,7 +3,7 @@ import type { ProductStatus } from "@/lib/types";
 const STYLES: Record<ProductStatus, string> = {
   HALAL: "bg-halal-bg text-halal",
   DOUBTFUL: "bg-doubt-bg text-doubt outline outline-2 outline-doubt",
-  HARAM: "bg-haram text-panel",
+  HARAM: "bg-haram text-panel dark:bg-[#7a1f1a] dark:text-ink",
   UNKNOWN: "bg-sand text-ink outline outline-1 outline-ink/30",
 };
 

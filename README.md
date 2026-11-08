@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luqmah website
 
-## Getting Started
+Marketing site and admin console for Luqmah, a halal food barcode scanner. Shoppers use the
+Luqmah mobile app to scan products. This site explains how verdicts work and gives admins and
+scholars a place to review manufacturer replies, outreach and contacts.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node 22 or newer. `@supabase/supabase-js` 2.119 requires Node 22+.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copy `.env.example` to `.env.local` and fill in the values:
 
-To learn more about Next.js, take a look at the following resources:
+   - `NEXT_PUBLIC_SUPABASE_URL`: the Supabase project URL.
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the Supabase anon (public) key.
+   - `NEXT_PUBLIC_API_BASE_URL`: the backend URL. Defaults to `https://luqmah-backend.onrender.com`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Never commit `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Commands
 
-## Deploy on Vercel
+- `npm run dev`: start the dev server on http://localhost:3000.
+- `npm test`: run the tests (Vitest).
+- `npm run lint`: run ESLint.
+- `npm run build`: production build. Run it with `npm start`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set `CONTACT_EMAIL` in `src/lib/site.ts`. It is empty for now.
+- Add the site's domain to `FRONTEND_URL` on Render, so the backend allows it (CORS).
+- Add the domain to the Supabase Auth Site URL and redirect list, including
+  `<domain>/admin/reset-password`.
+- Make sure the host runs Node 22 or newer.
