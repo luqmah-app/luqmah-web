@@ -1,259 +1,288 @@
 ---
 name: Luqmah
-description: A halal verdict styled as a nutrition-facts label on warm sand, with one teal accent and antique-gold framing.
+description: A warm oat-and-persimmon halal ingredient checker with rounded, friendly surfaces and verdicts that always pair a color with an icon and a word.
 colors:
-  sand: "#efe6d6"
-  sand-deep: "#e4d7c0"
-  panel: "#fffcf5"
-  ink: "#2b2621"
-  teal: "#3d6b63"
-  gold: "#a98b57"
-  halal: "#2a6e5b"
-  halal-bg: "#ddede6"
-  doubt: "#b4472e"
-  doubt-bg: "#f7e3d3"
-  haram: "#7a1f1a"
-  haram-bg: "#f1d9d6"
+  persimmon: "#F25C2A"
+  ember: "#C93F12"
+  ink: "#2A1810"
+  ink-raised: "#3A2A21"
+  oat: "#FFF3E6"
+  admin-bg: "#FFF9F2"
+  butter: "#FFD27A"
+  white: "#FFFFFF"
+  peach: "#FFE2D2"
+  photo-placeholder: "#FFE7CF"
+  text-body: "#4E3A2E"
+  text-muted: "#6B5448"
+  on-dark-muted: "#CDB8A5"
+  line: "#F0E2D4"
+  note-border: "#EAD6C2"
+  field-border: "#E3CBB5"
+  halal-solid: "#2E9A63"
+  halal-tint: "#E3F4EA"
+  halal-text: "#14563A"
+  doubtful-solid: "#F2B33D"
+  doubtful-tint: "#FFF1CC"
+  doubtful-text: "#6B4A00"
+  haram-solid: "#8C1239"
+  haram-tint: "#FBE3EA"
+  haram-text: "#7A1535"
+  unknown-solid: "#8A7768"
+  unknown-tint: "#F3EAE1"
+  unknown-text: "#4E3A2E"
 typography:
   display:
-    fontFamily: "Gloock, Georgia, serif"
-    fontSize: "clamp(44px, 6vw, 84px)"
-    fontWeight: 400
+    fontFamily: "Baloo Bhaijaan 2, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 6vw, 4.5rem)"
+    fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Gloock, Georgia, serif"
-    fontSize: "40px"
-    fontWeight: 400
-    lineHeight: 1.05
+    fontFamily: "Baloo Bhaijaan 2, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 2.75rem)"
+    fontWeight: 800
+    lineHeight: 1.1
   title:
-    fontFamily: "Gloock, Georgia, serif"
-    fontSize: "30px"
-    fontWeight: 400
-  panel-title:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "60px"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.02em"
+    fontFamily: "Baloo Bhaijaan 2, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 800
+    lineHeight: 1.2
+  verdict-title:
+    fontFamily: "Baloo Bhaijaan 2, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 800
+    lineHeight: 1.1
+  button:
+    fontFamily: "Baloo Bhaijaan 2, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 800
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "21px"
+    fontFamily: "Figtree, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.55
+  lead:
+    fontFamily: "Figtree, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.6
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 900
-    letterSpacing: "0.03em"
-  arabic:
-    fontFamily: "Reem Kufi, sans-serif"
-    fontSize: "34px"
+    fontFamily: "Figtree, system-ui, sans-serif"
+    fontSize: "14px"
     fontWeight: 700
+  caption:
+    fontFamily: "Figtree, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+  table-head:
+    fontFamily: "Figtree, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 700
+    letterSpacing: "0.08em"
 rounded:
-  none: "0px"
-  sm: "2px"
+  chip: "10px"
+  input: "14px"
+  note: "16px"
+  card: "20px"
+  card-lg: "24px"
+  sheet: "28px"
+  full: "9999px"
 spacing:
   xs: "8px"
   sm: "12px"
   md: "16px"
   lg: "24px"
-  xl: "56px"
-  gutter-desktop: "80px"
+  xl: "48px"
+  section: "96px"
+  container: "1200px"
 components:
-  verdict-tag-halal:
-    backgroundColor: "{colors.halal-bg}"
-    textColor: "{colors.halal}"
-    rounded: "{rounded.none}"
-    padding: "2px 8px"
-  verdict-tag-doubtful:
-    backgroundColor: "{colors.doubt-bg}"
-    textColor: "{colors.doubt}"
-    rounded: "{rounded.none}"
-    padding: "2px 8px"
-  verdict-tag-haram:
-    backgroundColor: "{colors.haram}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "2px 8px"
-  verdict-tag-unknown:
-    backgroundColor: "{colors.sand}"
+  button-primary:
+    backgroundColor: "{colors.persimmon}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "2px 8px"
-  halal-facts-panel:
-    backgroundColor: "{colors.panel}"
+    typography: "{typography.button}"
+    rounded: "{rounded.full}"
+    height: "56px"
+    padding: "0 26px"
+  button-secondary:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "16px 22px 18px"
-  site-header:
-    backgroundColor: "{colors.sand-deep}"
+    typography: "{typography.button}"
+    rounded: "{rounded.full}"
+    height: "56px"
+    padding: "0 26px"
+  button-destructive:
+    backgroundColor: "{colors.haram-solid}"
+    textColor: "{colors.white}"
+    typography: "{typography.button}"
+    rounded: "{rounded.full}"
+    height: "56px"
+    padding: "0 26px"
+  button-small:
+    backgroundColor: "{colors.persimmon}"
     textColor: "{colors.ink}"
-    height: "76px"
-  coming-soon-pill:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "8px 12px"
-  admin-button:
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  button-link:
+    textColor: "{colors.ember}"
+  input:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "6px 12px"
-  admin-button-primary:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "8px 16px"
-  admin-card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.input}"
+    height: "52px"
+    padding: "0 16px"
+  verdict-banner-doubtful:
+    backgroundColor: "{colors.doubtful-tint}"
+    textColor: "{colors.doubtful-text}"
+    rounded: "{rounded.card}"
     padding: "16px"
-  admin-input:
-    backgroundColor: "{colors.panel}"
+  verdict-pill-halal:
+    backgroundColor: "{colors.halal-tint}"
+    textColor: "{colors.halal-text}"
+    rounded: "{rounded.full}"
+    padding: "4px 10px 4px 8px"
+  ingredient-chip-doubtful:
+    backgroundColor: "{colors.doubtful-tint}"
+    textColor: "{colors.doubtful-text}"
+    rounded: "{rounded.chip}"
+    padding: "5px 10px"
+  note-card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.text-body}"
+    rounded: "{rounded.note}"
+    padding: "14px"
+  product-card:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "6px 8px"
+    rounded: "{rounded.card}"
+    padding: "12px"
+  feature-card:
+    backgroundColor: "{colors.oat}"
+    textColor: "{colors.text-body}"
+    rounded: "{rounded.card-lg}"
+    padding: "28px"
+  admin-card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "24px"
+  admin-sidebar:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.oat}"
+  site-footer:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.oat}"
+    padding: "48px 24px"
 ---
 
 # Design System: Luqmah
 
+Source of truth for the brand is `docs/design/handoff/BRAND.md` (logo, palette, verdict table, type sizes, component specs) with tokens in `docs/design/handoff/tokens/`. This file records how the shipped site (`src/app/globals.css`, `src/components/ui`, `site`, `admin`) applies it. It does not restate BRAND.md at length.
+
 ## Overview
 
-**Creative North Star: "The Label on the Box"**
+**Creative North Star: "A Friendly Bite"**
 
-Luqmah's verdict is a label, not a dashboard. The Halal Facts panel borrows the structure of a nutrition-facts box: heavy ink rules, a bold product line, one row per ingredient, a large verdict at the foot. Everything else (header, copy, admin) stays quiet around it. The ground is warm sand under a faint line-drawn eight-point star lattice; the panel is off-white in a thin antique-gold double frame.
+Luqmah is a morsel, not a lab report. Oat ground, white cards, persimmon actions, ink for text and for the dark bands. Everything is soft: pill buttons, 20 to 28px card corners, rounded Baloo headings. The mood is a trustworthy neighbor explaining what is in your food, in plain words, with the reason.
 
-The system is flat and typographic. Depth comes from ink rules, gold frames and tonal steps between sand, sand-deep and panel, not from cards with soft shadows. One accent, deep teal, carries the call to action, emphasis words and Arabic. Verdicts are word labels, never color tiles or icons. No heavy ornament: the lattice is a whisper (9% opacity).
-
-The site is light only (decided by Adham, 2026-11-08); there is no dark mode. The admin area reuses the same tokens in a plainer register: bordered panels, Archivo text, Gloock headings.
+The site is light only (`color-scheme: light`, no dark theme). Admin uses the same tokens in a calmer register: a slightly paler oat page, an ink sidebar, white bordered cards and tables.
 
 **Key Characteristics:**
-- Label-first: the verdict is a structured document, not a badge on a card.
-- Warm sand ground, one teal accent, gold only as framing.
-- Square corners almost everywhere (0px; 2px on admin buttons).
-- Gloock for display, Archivo for everything functional, Reem Kufi for Arabic only.
-- Motion is one choreographed moment: rows fill in, the verdict tag lands last.
+- Warm oat page, white cards, one loud color (Persimmon) reserved for primary actions and the logo.
+- Verdicts are never color alone: solid-color icon circle or dot, plus the label word, plus the tint and text pair.
+- Baloo Bhaijaan 2 (700/800) speaks; Figtree informs.
+- Flat. Surfaces separate by tone (oat, white, ink) and 1px lines, not shadows.
+- Stacks to one column on phones; 1200px container, 24px side padding.
 
 ## Colors
 
-Warm neutrals with a single desaturated teal, plus three verdict hues that are semantic only.
+Names and values are in the frontmatter; roles below.
 
 ### Primary
-- **Deep Mosque Teal** (#3d6b63): the only accent. Emphasis words in the headline, the Coming soon pill, the primary admin button, Arabic script, links, selection and focus ring.
+- **Persimmon**: primary buttons, "Get the app", the logo mark, step numerals. Always carries Ink text, never white. Not for small text on light grounds.
+- **Ember**: links and accent text on light grounds (hover goes to Ink).
 
 ### Secondary
-- **Antique Gold** (#a98b57, same in both themes): framing only. The panel's outline and ring, the Coming soon block outline, the header's 6px bottom rule. Never text, never fill.
+- **Butter**: note and mail icon circles, the admin role badge, selection highlight. Accent only.
 
 ### Neutral
-- **Sand** (#efe6d6): page ground.
-- **Sand Deep** (#e4d7c0): header band.
-- **Panel** (#fffcf5): label, article and admin surfaces.
-- **Ink** (#2b2621): text and heavy rules; hairlines use ink at 15-30% opacity.
+- **Oat** page ground; **Admin Bg** page ground inside the signed-in admin; **White** cards and alternating bands; **Ink** text, footer, donate band, admin sidebar (**Ink Raised** for hover and current item); **Peach** icon circles and counts; **Photo Placeholder** product image well.
+- **Body** paragraphs; **Muted** captions and labels; **On Dark Muted** secondary text on Ink.
+- **Line** dividers and table rules; **Note Border** note cards and chips; **Field Border** inputs and secondary buttons.
 
 ### Verdict
-- **Halal Green** (#2a6e5b on #ddede6): HALAL tag.
-- **Clay** (#b4472e on #f7e3d3): DOUBTFUL tag and warning text.
-- **Oxblood** (#7a1f1a, pale #f1d9d6): HARAM tag fill, and error text in admin.
+Four sets, each solid / tint / text: Halal green, Doubtful amber, Haram plum, Unknown (shown as "Checking") taupe. The mapping lives in `src/components/ui/verdict.ts`; use it, do not hand-pick.
 
 ### Named Rules
-**The One Accent Rule.** Teal is the only accent. Gold frames; verdict colors mean verdicts; none of them decorate.
+**The Ink On Persimmon Rule.** Text on Persimmon is Ink. Accent text on a light ground is Ember, not Persimmon.
 
-**The Word Not Tile Rule.** A verdict is always the word, set in a tag. Never a colored block, dot or icon standing in for it.
+**The Green Means Halal Rule.** Halal green is only the Halal verdict. It is never a brand, success or decoration color.
 
-**The Redundant Cue Rule.** DOUBTFUL carries an outline and HARAM a solid fill, so the verdict never relies on hue alone.
+**The Never Color Alone Rule.** Every verdict shows its icon (or dot) and its label; text on a tint uses that verdict's text color.
 
 ## Typography
 
-**Display Font:** Gloock (Georgia, serif fallback)
-**Body Font:** Archivo, with width axis (system-ui fallback)
-**Arabic Font:** Reem Kufi, Arabic subset, never for Latin text
-
-**Character:** A high-contrast display serif for the voice, a plain grotesque for the facts. Archivo at 90% width and weight 900 gives the panel its nutrition-label density.
+**Display and headings:** Baloo Bhaijaan 2, weights 700 and 800, Latin and Arabic subsets (`--font-baloo`, `font-display`). Also used for buttons and verdict labels.
+**Body:** Figtree 400 to 700 (`--font-figtree`, `font-sans`) for text, forms and tables.
+**Arabic:** the same Baloo; the Arabic name appears inside the logo lockup SVGs.
 
 ### Hierarchy
-- **Display** (Gloock 400, 44 / 64 / 84px at base / sm / lg, line-height 1.02, -0.01em): home h1 only; last phrase in teal.
-- **Headline** (Gloock 400, 40px, 56px from sm, line-height 1.05): public page h1s (how verdicts work, privacy).
-- **Title** (Gloock 400, 30px; 20px and 18px for list items): admin page headings and entry names. The wordmark is Gloock 20px, 30px from lg.
-- **Panel title** (Archivo 900, 40px, 60px from sm, width 90%, -0.02em): "Halal Facts". Verdict word: 32px, 42px from sm.
-- **Body** (Archivo 400, 18px, 21px from lg, 85% opacity, max 560px; long-form 65ch): marketing and article copy. Panel rows 16px, 22px from sm.
-- **Label** (Archivo 900, 12px, uppercase, 0.03em): verdict tags; lg tags 16px, up to 28px inside the panel. Admin UI text is Archivo 14px / 12px.
-- **Arabic** (Reem Kufi 700, 24px, 34px from sm, teal): the word حلال in the panel and لقمة in the logo, `lang="ar" dir="rtl"`.
+- **Display** (Baloo 800, fluid 44 to 72px, 1.02, -0.01em): home h1 only.
+- **Headline** (Baloo 800, fluid 32 to 44px, 1.1): section h2s.
+- **Title** (Baloo 800, 22px, 1.2): card h3s. Admin page titles are 36px.
+- **Verdict title** (Baloo 800, 24px) and **Button** (Baloo 800, 19px; 15px small).
+- **Lead** (Figtree 20px, 1.6) intro under the h1; **Body** (16px, 1.55, Body color); 14px small and 13px caption in Muted.
+- **Label** (Figtree 700, 14px) for form labels and chips; **Table head** (12px 700 uppercase, 0.08em tracking) for admin table headers.
+- Prose measure: 40 to 46rem.
 
 ### Named Rules
-**The Gloock Voice Rule.** Gloock speaks (headlines, names). Archivo informs (every fact, row, control). Never swap them.
+**The Baloo Voice Rule.** Baloo for headings, buttons and verdict words. Figtree for everything read at length or filled in.
 
 ## Layout
 
-Single column on mobile (375px, 16-24px gutters). At lg the home page becomes two columns, a 600px panel left and copy right (`lg:grid-cols-[600px_1fr]`, 84px gap, 80px side padding), inside a 1440px max container. The panel is DOM-last on mobile and `order-first` at lg. Article pages use a 65ch column; admin login uses `max-w-sm`; queues are full-width stacks of bordered panels. Spacing is Tailwind's 4px scale: 12px for control gaps, 16px for panel padding, 40 to 64px between page sections, 56px between home blocks. Header height is 64px, 76px at lg. Admin rows use `flex-wrap` with `min-w-48` fields so controls reflow instead of overflowing; long strings use `break-words`.
+One column on phones, 24px side padding, centered 1200px container. Section bands alternate oat and white with 80 to 96px vertical padding. Card grids use `repeat(auto-fit, minmax(min(320px,100%), 1fr))` with 20px gaps. The hero is a wrapping flex row: copy (min 460px) and a 390px phone picture. Header and footer share the container; header nav drops to its own row on phones. Admin is a wrapping flex row: ink sidebar (240px basis), then content; tables scroll horizontally in a rounded wrapper. Tap targets are at least 44px tall.
 
 ## Elevation & Depth
 
-Flat and tonal. Surfaces separate by color step (sand, sand-deep, panel) and by rules: 10px ink bars inside the panel, a 6px gold rule under the header, 1px ink/15% borders on footer and admin panels. The one shadow belongs to the Halal Facts panel.
-
-### Shadow Vocabulary
-- **Gold double frame** (`outline: 3px gold, offset 6px; box-shadow: 0 0 0 9px var(--sand), 0 0 0 10px var(--gold), 0 18px 40px rgba(60,40,20,.12)`): Halal Facts panel only. Rings plus one soft ambient drop; no hard offset shadow.
-- **Gold hairline** (`outline: 1px gold, offset 4px`): Coming soon block and article panel.
+Flat. Cards are white on oat or oat on white. Lines (1px Line, 1px Note Border) do the rest. The header has a 1px bottom line.
 
 ### Named Rules
-**The Panel Is the Only Lifted Thing Rule.** Nothing else on the site carries a drop shadow. Admin cards use a hairline border.
+**The Flat Surface Rule.** Cards, buttons and banners carry no shadow. The one shadow is the example phone picture on the home hero (a 10px Ink bezel ring plus a soft drop), which depicts a device and is not a pattern for UI.
+
+Focus: global 2px Ink outline with 3px offset on `:focus-visible`; inputs instead show a 2px Ink border.
 
 ## Shapes
 
-Square and printed. Tags, panels, chips, cards and inputs are 0px radius. Admin secondary buttons take 2px (`rounded-sm`). No pills; the only circle is the logo's center dot. Framing is done with rules, outlines and offset double frames. The logo is a 16-point star with a sand center; the background lattice is a 40px khatam tile (square, rotated square, corner spokes), 1px teal stroke at 9% opacity.
+Generous and round. Buttons, pills, icon circles and the header CTA are fully rounded. Inputs 14px, chips 10px, note cards 16px, cards 20px, feature and step cards 24px, bottom sheets 28px. Product photo wells 14px. The example phone is 52px.
 
 ## Components
 
-### Verdict Tag
-Character: a stamped word. Archivo 900 uppercase, 0.03em tracking, square.
-- **HALAL:** halal-bg fill, halal text.
-- **DOUBTFUL:** doubt-bg fill, doubt text, 2px doubt outline.
-- **HARAM:** solid haram fill, panel text.
-- **UNKNOWN:** sand fill, ink text, 1px ink/30% outline.
-- **Sizes:** sm (12px, 8x2 padding), lg (16px, 16x6 padding).
+Built in `src/components/ui`, `site`, `admin`; specs in BRAND.md section 6.
 
-### Halal Facts Panel (signature)
-Character: a nutrition label. Panel surface in a gold double frame. Title row (Archivo 900 "Halal Facts" plus Arabic حلال in teal); 10px ink bar; product line (bold, name left, summary right); ingredient rows (bold name in a 200px column from sm, note at 85% opacity, tag right, hairline separators); 10px ink bar; "Verdict" with large tag; optional 13px footnote.
-- **Motion:** with `animate`, rows slide up 6px and fade in over 420ms (`cubic-bezier(0.16,1,0.3,1)`), staggered 120ms. The verdict tag scales from 1.25 and lands after the last row. Wrapped in `motion-safe`, so reduced motion shows the final state.
-
-### Navigation
-Sand-deep header band with a 6px gold bottom border. Logo (star, Gloock wordmark, teal Arabic) left; two Archivo 600 text links right at 85% opacity, underline on hover. No admin link in public nav. Footer: 1px ink/15% top rule, "Luqmah" left, Privacy and Admin links right, 14px.
-
-### Coming Soon Block
-Panel-colored box with a 1px gold outline; a teal square chip (900 weight, uppercase, 0.08em) beside bold 21px text. A status label for one fact, not a pattern for section headings.
-
-### Links
-Primary text link: teal, bold, underlined with 5px offset. Footer and nav links underline on hover.
-
-### Admin Controls
-- **Button** (`AsyncButton`): transparent, 1px ink/30% border, 2px radius, 14px Archivo 600, 50% opacity when pending; inline error beneath in oxblood (`role="alert"`). A second click is blocked while pending.
-- **Primary submit:** full-width teal fill, panel text, 60% opacity disabled.
-- **Inputs:** 1px ink/30% border, panel fill, 14px text, 6x8 padding, square; label above at 12px.
-- **Cards:** panel fill, 1px ink/15% border, 16px padding, Archivo.
-- **Data state** (`DataState`): loading, error (oxblood) and empty (ink/70%) as plain paragraphs; after 5s loading adds "The server is waking up, this can take a minute".
-
-### Focus
-`:focus-visible` shows a 2px teal outline, 3px offset, everywhere. Selection is teal with panel text.
+- **Button** (`Button.tsx`): 56px (40px small), pill, Baloo 800. Primary Persimmon with Ink text; secondary white with 1.5px Field Border; destructive Haram solid with white text; link variant Ember, underlined, Figtree 600.
+- **Field**: 52px, 14px radius, label above (14/700). Focus is a 2px Ink border; error is a 2px Haram border with a 13px Haram-text message, `aria-invalid` and `aria-describedby`.
+- **Verdict Banner**: tint, 20px radius, 44px solid icon circle (Lucide, 2.6 stroke; Doubtful uses a bare question mark in Doubtful text color), title and summary in the verdict text color.
+- **Verdict Pill**: tint, 8px solid dot, 13/700 label; "Re-checking" with a clock beside it when `reVerifying`.
+- **Ingredient Chip**: tint, 10px radius, 14/700 in verdict text.
+- **Note Card**: white, 1px Note Border, 16px radius, 32px Butter circle with an info icon.
+- **Product Card**: white, 20px radius, 56px photo well, company, name, `UPC` barcode.
+- **Site Header / Footer**: oat header with the horizontal logo, nav links in Ink going Ember on hover, Persimmon "Get the app" pill. Ink footer with reversed logo, Oat links underlining on hover, Open Food Facts ODbL credit line.
+- **Admin**: Ink sidebar with Ink Raised current item and a Butter role badge; white cards (20px, 1px Line, 24px padding); tables in a rounded white wrapper with uppercase 12px heads and 15px cells; selects match Field.
+- **Icons**: Lucide, 2px stroke, rounded, 18 to 24px, `aria-hidden` when paired with text.
+- **Logo**: SVG lockups from `public/brand`; Persimmon, Oat or Ink mark only, never recolored.
+- **Motion**: none authored. Add none without need.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** express every verdict as the word in a Verdict Tag, with a non-hue cue for DOUBTFUL and HARAM.
-- **Do** use the theme names (`bg-panel`, `text-teal`, `text-halal`, ...).
-- **Do** frame with rules and outlines: 10px ink bars, gold outline, 6px gold header rule.
-- **Do** keep corners square (0px), 2px at most.
-- **Do** put Arabic in Reem Kufi with `lang="ar" dir="rtl"`, in teal.
-- **Do** gate motion with `motion-safe`.
-- **Do** break long admin strings (`break-words`) and wrap control rows.
+### Do
+- Use `VERDICT` from `verdict.ts` for any verdict color, icon or label.
+- Put Ink text on Persimmon; use Ember for accent text and links.
+- Keep buttons pills and cards 20 to 24px round.
+- Credit Open Food Facts wherever ingredient data shows.
 
-### Don't:
-- **Don't** use a color tile, dot, emoji or icon in place of the verdict word.
-- **Don't** add a second accent or use gold for text or fills.
-- **Don't** add drop shadows, rounded cards, or ornament beyond the 9% lattice.
-- **Don't** set body text in Gloock, or Arabic outside Reem Kufi.
-- **Don't** build the home as hero + phone mockup + feature cards; the label is the hero.
-- **Don't** add admin links to public navigation.
-
-## Not canonized
-
-Hard-coded one-offs in `HalalFactsPanel` and `VerdictTag` bypass the tokens: row border `#CFC6B2` and the panel shadow's `rgba(60,40,20,.12)`. Treat these as drift, not palette.
+### Don't
+- Don't put white text on Persimmon or use green for anything but Halal.
+- Don't show a verdict as color alone.
+- Don't recolor, outline, shadow, stretch or rotate the logo.
+- Don't add drop shadows to cards or banners.
+- Don't add a dark theme.
