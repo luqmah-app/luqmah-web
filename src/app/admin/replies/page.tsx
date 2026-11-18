@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { errorMessage } from "@/components/admin/AsyncButton";
 import { DataState } from "@/components/admin/DataState";
+import { tableWrap, td, th } from "@/components/admin/styles";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { VerdictPill } from "@/components/ui/VerdictPill";
@@ -14,9 +15,6 @@ import { useAuth } from "@/lib/auth";
 import { formatDateTime, timeAgo } from "@/lib/time";
 import type { PendingReply } from "@/lib/types";
 
-const th =
-  "border-b border-line px-4 py-3.5 text-left text-xs font-bold tracking-[0.08em] whitespace-nowrap text-muted uppercase";
-const td = "border-b border-line p-4 align-top text-[15px] leading-[1.45]";
 
 /** UNKNOWN from the AI means it could not tell, so it reads as no suggestion. */
 const hasSuggestion = (r: Pick<PendingReply, "suggestedStatus">) =>
@@ -81,7 +79,7 @@ export default function RepliesPage() {
         empty={replies?.length === 0}
         emptyText="Nothing waiting"
       >
-        <div className="overflow-x-auto rounded-card border border-line bg-white">
+        <div className={tableWrap}>
           <table className="w-full min-w-[860px] border-collapse">
             <thead>
               <tr>

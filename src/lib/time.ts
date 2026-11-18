@@ -24,3 +24,7 @@ export function timeAgo(iso: string, now = Date.now()): string {
 /** "Nov 16, 2026, 10:42 AM" in the viewer's time zone. */
 export const formatDateTime = (iso: string) =>
   new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+
+/** "Feb 3, 2026". UTC, so a backend timestamp shows the same date everywhere. */
+export const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });

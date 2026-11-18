@@ -25,6 +25,8 @@ const product = (over: Partial<Product> = {}): Product => ({
   flaggedIngredients: ["gelatin"],
   disclaimers: ["May contain traces of pork"],
   reVerifying: false,
+  dataSource: "OPEN_FOOD_FACTS",
+  expiresAt: "2026-12-01T00:00:00",
   ...over,
 });
 
@@ -56,6 +58,29 @@ describe("ProductPage", () => {
     expect(screen.getByText("May contain traces of pork")).toBeInTheDocument();
     expect(screen.getByText("qa@sweet.example")).toBeInTheDocument();
     expect(screen.getByText("Re-checking")).toBeInTheDocument();
+    expect(screen.getAllByText("Doubtful").length).toBeGreaterThan(0);
+    expect(screen.getByText("Note")).toBeInTheDocument();
+    expect(screen.getByText(/Ingredients from Open Food Facts · Next re-check Dec 1, 2026/)).toBeInTheDocument();
+  });
+
+  it("falls back when the source, re-check date and lists are missing", async () => {
+    serve(
+      product({
+        name: null as unknown as string,
+        company: null as unknown as string,
+        dataSource: null,
+        expiresAt: null,
+        verdictReason: null,
+        flaggedIngredients: null as unknown as string[],
+        disclaimers: null as unknown as string[],
+      }),
+    );
+    render(<ProductPage />);
+    expect(await screen.findByRole("heading", { name: "Unnamed product" })).toBeInTheDocument();
+    expect(screen.getByText("Unknown company")).toBeInTheDocument();
+    expect(screen.getByText("No reason recorded.")).toBeInTheDocument();
+    expect(screen.getByText("Ingredients from an unknown source")).toBeInTheDocument();
+    expect(screen.queryByText("Notes")).toBeNull();
   });
 
   it("hides the Re-checking badge when not re-verifying", async () => {
@@ -89,7 +114,8 @@ describe("ProductPage", () => {
     render(<ProductPage />);
     await screen.findByRole("heading", { name: "Gummy Bears" });
     const opts = within(screen.getByLabelText("New status")).getAllByRole("option");
-    expect(opts.map((o) => o.textContent)).toEqual(["Choose status", "HALAL", "DOUBTFUL", "HARAM"]);
+    expect(opts.map((o) => o.textContent)).toEqual(["Choose status", "Halal", "Doubtful", "Haram"]);
+    expect(opts.map((o) => o.getAttribute("value"))).toEqual(["", "HALAL", "DOUBTFUL", "HARAM"]);
   });
 
   it("posts the override then reloads product and history", async () => {

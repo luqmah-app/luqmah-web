@@ -1,31 +1,36 @@
 "use client";
 
+import { ArrowRight, Clock } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { ApiError, apiFetch } from "@/lib/api";
-import { useAuth } from "@/lib/auth";
-import type { Product, ProductStatus, VerdictHistoryEntry } from "@/lib/types";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AsyncButton, errorMessage } from "@/components/admin/AsyncButton";
 import { DataState } from "@/components/admin/DataState";
-import { VerdictTag } from "@/components/VerdictTag";
+import { card, label, select, tableWrap, td, th } from "@/components/admin/styles";
+import { Field } from "@/components/ui/Field";
+import { IngredientChip } from "@/components/ui/IngredientChip";
+import { NoteCard } from "@/components/ui/NoteCard";
+import { VERDICT } from "@/components/ui/verdict";
+import { VerdictBanner } from "@/components/ui/VerdictBanner";
+import { VerdictPill } from "@/components/ui/VerdictPill";
+import { ApiError, apiFetch } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { formatDate } from "@/lib/time";
+import type { DataSource, Product, ProductStatus, VerdictHistoryEntry } from "@/lib/types";
 
 const CHOICES: ProductStatus[] = ["HALAL", "DOUBTFUL", "HARAM"];
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+// BRAND.md section 4.
+const SOURCE: Record<DataSource, string> = {
+  OPEN_FOOD_FACTS: "Open Food Facts",
+  MANUFACTURER: "the manufacturer",
+  MANUAL: "our team",
+};
 
-function List({ title, items }: { title: string; items: string[] }) {
-  if (items.length === 0) return null;
+function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-4">
-      <h2 className="font-semibold">{title}</h2>
-      <ul className="list-disc pl-5 text-sm">
-        {items.map((i, n) => (
-          <li key={n} className="break-words">
-            {i}
-          </li>
-        ))}
-      </ul>
+    <section className={card}>
+      <h2 className="font-display text-[22px] leading-[1.2] font-extrabold">{title}</h2>
+      {children}
     </section>
   );
 }
@@ -85,103 +90,163 @@ export default function ProductPage() {
     }
   }
 
+  const flagged = product?.flaggedIngredients ?? [];
+  const notes = product?.disclaimers ?? [];
+
   return (
-    <div className="font-sans">
+    <div>
       <DataState loading={product === null && !error} error={error} empty={false} emptyText="">
         {product && (
           <>
-            <h1 className="font-display text-3xl break-words">{product.name || "Unnamed product"}</h1>
-            <p className="text-sm text-ink/70 break-words">{product.company || "Unknown company"}</p>
-            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt>Barcode</dt>
-              <dd className="break-words">{product.barcode}</dd>
-              <dt>Status</dt>
-              <dd className="flex flex-wrap items-center gap-2">
-                <VerdictTag status={product.status} />
-                {product.reVerifying && (
-                  <span className="border border-ink/30 px-2 py-0.5 text-xs">Re-checking</span>
-                )}
-              </dd>
-              <dt>Manufacturer email</dt>
-              <dd className="break-words">{product.manufacturerEmail || "None"}</dd>
-            </dl>
-            {product.verdictReason && (
-              <p className="mt-3 text-sm break-words">{product.verdictReason}</p>
-            )}
-            <List title="Flagged ingredients" items={product.flaggedIngredients} />
-            <List title="Disclaimers" items={product.disclaimers} />
+            <div className="mb-6 flex flex-col gap-1.5">
+              <h1 className="font-display text-4xl leading-[1.1] font-extrabold break-words">
+                {product.name || "Unnamed product"}
+              </h1>
+              <p className="text-[15px] break-words text-muted">
+                {product.company || "Unknown company"}
+              </p>
+            </div>
 
-            <section className="mt-6 border border-ink/15 bg-panel p-4">
-              <h2 className="font-semibold">Override verdict</h2>
-              <div className="mt-2 flex flex-wrap items-end gap-2">
-                <label className="flex flex-col text-xs">
-                  New status
-                  <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                    className="mt-1 border border-ink/30 bg-panel px-2 py-1.5 text-sm"
-                  >
-                    <option value="">Choose status</option>
-                    {CHOICES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
+            <div className="flex flex-wrap items-start gap-6">
+              <div className="flex min-w-0 shrink grow basis-[460px] flex-col gap-6">
+                <section className="flex flex-col gap-3">
+                  <h2 className="sr-only">Verdict</h2>
+                  <VerdictBanner
+                    status={product.status}
+                    summary={product.verdictReason || "No reason recorded."}
+                  />
+                  {product.reVerifying && (
+                    <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted">
+                      <Clock size={16} aria-hidden="true" />
+                      Re-checking
+                    </p>
+                  )}
+                  {flagged.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {flagged.map((i) => (
+                        <IngredientChip key={i} status={product.status}>
+                          {i}
+                        </IngredientChip>
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-sm text-muted">
+                    Ingredients from{" "}
+                    {product.dataSource ? SOURCE[product.dataSource] : "an unknown source"}
+                    {product.expiresAt && <> · Next re-check {formatDate(product.expiresAt)}</>}
+                  </p>
+                </section>
+
+                {notes.length > 0 && (
+                  <section className="flex flex-col gap-2.5">
+                    <h2 className="font-display text-[22px] leading-[1.2] font-extrabold">Notes</h2>
+                    {notes.map((n, i) => (
+                      <NoteCard key={i}>
+                        <span className="break-words">{n}</span>
+                      </NoteCard>
                     ))}
-                  </select>
-                </label>
-                <label className="flex min-w-48 flex-1 flex-col text-xs">
-                  Reason
-                  <input
+                  </section>
+                )}
+
+                <Card title="Details">
+                  <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-[15px]">
+                    <dt className="font-bold">Barcode</dt>
+                    <dd className="break-words">{product.barcode || "None"}</dd>
+                    <dt className="font-bold">Manufacturer email</dt>
+                    <dd className="break-all">{product.manufacturerEmail || "None"}</dd>
+                  </dl>
+                  {product.ingredients && (
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-[15px] font-bold">Ingredients</h3>
+                      <p className="text-[15px] leading-[1.55] break-words text-body">
+                        {product.ingredients}
+                      </p>
+                    </div>
+                  )}
+                </Card>
+              </div>
+
+              <div className="flex min-w-0 shrink grow basis-[380px] flex-col gap-6">
+                <Card title="Override verdict">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="override-status" className={label}>
+                      New status
+                    </label>
+                    <select
+                      id="override-status"
+                      value={status}
+                      onChange={(e) => setStatus(e.target.value)}
+                      className={select}
+                    >
+                      <option value="">Choose status</option>
+                      {CHOICES.map((s) => (
+                        <option key={s} value={s}>
+                          {VERDICT[s].label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <Field
+                    id="override-reason"
+                    label="Reason"
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="mt-1 border border-ink/30 bg-panel px-2 py-1.5 text-sm"
+                    placeholder="Required. Users see this reason."
                   />
-                </label>
-                <AsyncButton onClick={override}>Override verdict</AsyncButton>
-              </div>
-              {invalid && (
-                <p role="alert" className="mt-2 text-xs text-haram">
-                  Choose a status and enter a reason
-                </p>
-              )}
-              {reloadFailed && (
-                <p role="alert" className="mt-2 text-xs text-haram">
-                  Saved; reload failed
-                </p>
-              )}
-            </section>
+                  <div>
+                    <AsyncButton onClick={override}>Override verdict</AsyncButton>
+                  </div>
+                  {invalid && (
+                    <p role="alert" className="text-sm text-haram-text">
+                      Choose a status and enter a reason
+                    </p>
+                  )}
+                  {reloadFailed && (
+                    <p role="alert" className="text-sm text-haram-text">
+                      Saved; reload failed
+                    </p>
+                  )}
+                </Card>
 
-            <section className="mt-6">
-              <h2 className="font-semibold">History</h2>
-              {history.length === 0 ? (
-                <p className="text-sm">No changes yet</p>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="mt-2 w-full text-left text-sm">
-                    <thead>
-                      <tr>
-                        <th className="pr-4">Previous</th>
-                        <th className="pr-4">New</th>
-                        <th>Date</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {history.map((h) => (
-                        <tr key={h.id} className="border-t border-ink/15">
-                          <td className="py-1 pr-4">
-                            {h.previousStatus ? <VerdictTag status={h.previousStatus} /> : "None"}
-                          </td>
-                          <td className="py-1 pr-4">
-                            <VerdictTag status={h.newStatus} />
-                          </td>
-                          <td className="py-1">{formatDate(h.changedAt)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
+                <Card title="History">
+                  {history.length === 0 ? (
+                    <p className="text-[15px] text-muted">No changes yet</p>
+                  ) : (
+                    <div className={tableWrap}>
+                      <table className="w-full border-collapse">
+                        <thead>
+                          <tr>
+                            <th scope="col" className={th}>Previous</th>
+                            <th scope="col" className={th}>New</th>
+                            <th scope="col" className={th}>Date</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {history.map((h) => (
+                            <tr key={h.id}>
+                              <td className={td}>
+                                <span className="inline-flex items-center gap-2">
+                                  {h.previousStatus ? (
+                                    <VerdictPill status={h.previousStatus} />
+                                  ) : (
+                                    <span className="text-muted">None</span>
+                                  )}
+                                  <ArrowRight size={16} aria-hidden="true" className="text-muted" />
+                                </span>
+                              </td>
+                              <td className={td}>
+                                <VerdictPill status={h.newStatus} />
+                              </td>
+                              <td className={`${td} whitespace-nowrap`}>{formatDate(h.changedAt)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </Card>
+              </div>
+            </div>
           </>
         )}
       </DataState>

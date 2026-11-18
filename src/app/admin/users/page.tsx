@@ -1,15 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { AsyncButton } from "@/components/admin/AsyncButton";
+import { card, label, pageIntro, pageTitle, select } from "@/components/admin/styles";
+import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAdmin, useAuth } from "@/lib/auth";
 import type { Role } from "@/lib/types";
-import { AsyncButton } from "@/components/admin/AsyncButton";
 
-const field = "w-full rounded-sm border border-ink/30 bg-panel px-2 py-1.5 font-sans text-sm";
+const ROLES: [Role, string][] = [
+  ["USER", "User"],
+  ["SCHOLAR", "Scholar"],
+  ["ADMIN", "Admin"],
+];
+const cardTitle = "font-display text-[22px] leading-[1.2] font-extrabold";
 
-export default function UsersPage() {
-  const { token, me } = useAuth();
+function RoleForm({ token }: { token: string }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("USER");
   const [done, setDone] = useState<string | null>(null);
@@ -19,7 +26,7 @@ export default function UsersPage() {
     const target = email.trim();
     try {
       await apiFetch(`/api/admin/users/${encodeURIComponent(target)}/role`, {
-        token: token!,
+        token,
         method: "PATCH",
         query: { role },
       });
@@ -28,37 +35,158 @@ export default function UsersPage() {
         throw new ApiError(404, "No user with that email. They need to sign up in the app first.");
       throw e;
     }
-    setDone(`${target} is now ${role}`);
+    setDone(`${target} is now ${ROLES.find(([r]) => r === role)![1]}`);
   }
 
-  if (!isAdmin(me)) return <p className="font-sans">You don&apos;t have access</p>;
-
   return (
-    <div>
-      <h1 className="font-display text-3xl">User roles</h1>
-      <form
-        onSubmit={(e) => e.preventDefault()}
-        className="mt-4 flex flex-wrap items-end gap-3 border border-ink/15 bg-panel p-4"
-      >
-        <label className="min-w-48 flex-1 font-sans text-sm">
-          Email
-          <input type="email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label className="font-sans text-sm">
-          Role
-          <select className={field} value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="USER">USER</option>
-            <option value="SCHOLAR">SCHOLAR</option>
-            <option value="ADMIN">ADMIN</option>
+    <section aria-labelledby="role-title" className={card}>
+      <h2 id="role-title" className={cardTitle}>
+        Change a role
+      </h2>
+      <div className="flex flex-wrap items-start gap-3">
+        <div className="min-w-0 shrink grow basis-64">
+          <Field
+            id="role-email"
+            label="Email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full"
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="role-select" className={label}>
+            Role
+          </label>
+          <select
+            id="role-select"
+            className={select}
+            value={role}
+            onChange={(e) => setRole(e.target.value as Role)}
+          >
+            {ROLES.map(([value, text]) => (
+              <option key={value} value={value}>
+                {text}
+              </option>
+            ))}
           </select>
-        </label>
-        <AsyncButton onClick={setUserRole}>Set role</AsyncButton>
-      </form>
+        </div>
+        {/* Lines the button up with the inputs. */}
+        <span className="mt-[34px]">
+          <AsyncButton onClick={setUserRole}>Set role</AsyncButton>
+        </span>
+      </div>
       {done && (
-        <p role="status" className="mt-3 font-sans text-sm break-words">
+        <p role="status" className="text-[15px] break-words text-body">
           {done}
         </p>
       )}
+    </section>
+  );
+}
+
+function DeleteForm({ token }: { token: string }) {
+  const [email, setEmail] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+
+  async function remove() {
+    const target = email.trim();
+    try {
+      await apiFetch(`/api/admin/users/${encodeURIComponent(target)}`, { token, method: "DELETE" });
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) throw new ApiError(404, "No user with that email.");
+      if (e instanceof ApiError && e.status === 503)
+        throw new ApiError(503, "Account deletion isn't set up yet");
+      throw e; // a 400 carries the backend's reason (admin account, yourself, never signed in)
+    }
+    setConfirming(false);
+    setEmail("");
+    setDone(`${target} was deleted`);
+  }
+
+  return (
+    <section aria-labelledby="delete-title" className={card}>
+      <h2 id="delete-title" className={cardTitle}>
+        Delete an account
+      </h2>
+      <p className="text-[15px] text-body">
+        For scholar and shopper accounts. Admin accounts can&apos;t be deleted.
+      </p>
+      <div className="flex flex-wrap items-start gap-3">
+        <div className="min-w-0 shrink grow basis-64">
+          <Field
+            id="delete-email"
+            label="Email"
+            type="email"
+            value={email}
+            error={missing ? "Enter the account's email." : undefined}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setConfirming(false);
+            }}
+            className="w-full"
+          />
+        </div>
+        {!confirming && (
+          <span className="mt-[34px]">
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => {
+                const has = !!email.trim();
+                setDone(null);
+                setMissing(!has);
+                setConfirming(has);
+              }}
+            >
+              Delete account
+            </Button>
+          </span>
+        )}
+      </div>
+      {confirming && (
+        <div className="flex flex-col gap-3 rounded-note border-2 border-haram-solid bg-haram-tint p-4">
+          <p className="text-[15px] font-bold break-words text-haram-text">
+            Delete {email.trim()}? This permanently deletes their account and history.
+          </p>
+          <div className="flex flex-wrap items-start gap-2.5">
+            <AsyncButton variant="destructive" onClick={remove}>
+              Yes, delete
+            </AsyncButton>
+            <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
+      {done && (
+        <p role="status" className="text-[15px] break-words text-body">
+          {done}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default function UsersPage() {
+  const { token, me } = useAuth();
+
+  if (!isAdmin(me)) return <p className="text-body">You don&apos;t have access</p>;
+
+  return (
+    <div>
+      <div className="mb-7 flex flex-col gap-2">
+        <h1 className={pageTitle}>Team</h1>
+        <p className={pageIntro}>
+          Give scholars and admins access to the review panel. People sign up in the app first.
+        </p>
+      </div>
+      <div className="flex flex-col gap-6">
+        <RoleForm token={token!} />
+        <DeleteForm token={token!} />
+      </div>
     </div>
   );
 }

@@ -30,8 +30,8 @@ describe("CompanyContactsPage", () => {
     render(<CompanyContactsPage />);
     expect(await screen.findByText("Sweet Co")).toBeInTheDocument();
     expect(screen.getByText("b@salty.com")).toBeInTheDocument();
-    expect(screen.getByText("MANUAL")).toBeInTheDocument();
-    expect(screen.getByText("HUNTER")).toBeInTheDocument();
+    expect(screen.getByText("Manual")).toBeInTheDocument();
+    expect(screen.getByText("Hunter")).toBeInTheDocument();
     expect(screen.getByText("72")).toBeInTheDocument();
   });
 
@@ -54,7 +54,7 @@ describe("CompanyContactsPage", () => {
     apiFetch.mockResolvedValueOnce(rows);
     render(<CompanyContactsPage />);
     await screen.findByText("Salty Inc");
-    await userEvent.click(screen.getAllByRole("button", { name: "Edit" })[1]);
+    await userEvent.click(screen.getByRole("button", { name: /^Edit.*Salty Inc$/ }));
     expect(screen.getByLabelText("Company")).toHaveValue("Salty Inc");
     expect(screen.getByLabelText("Email")).toHaveValue("b@salty.com");
   });

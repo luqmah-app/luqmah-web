@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Logo } from "@/components/site/Logo";
+import { AuthCard } from "@/components/admin/AuthCard";
+import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
-
-const inputClass = "mt-1 w-full border border-ink/25 bg-sand px-3 py-2 focus:border-teal focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal";
-const buttonClass = "w-full bg-teal px-4 py-2 font-semibold text-panel disabled:opacity-60";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -48,46 +47,42 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="mx-auto mt-16 w-full max-w-sm px-4">
-      <Logo />
-      <div className="mt-6 border border-ink/15 bg-panel p-6 text-sm">
-        <h1 className="font-display text-3xl">
-          {mode === "update" ? "Set a new password" : "Reset password"}
-        </h1>
-        {!supabaseConfigured ? (
-          <p role="alert" className="mt-4 text-doubt">
-            Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and
-            NEXT_PUBLIC_SUPABASE_ANON_KEY.
-          </p>
-        ) : mode === "sent" ? (
-          <p className="mt-4">If an account exists for that email, a reset link is on its way.</p>
-        ) : (
-          <form onSubmit={onSubmit} className="mt-4 space-y-4">
-            <label className="block font-semibold">
-              {mode === "update" ? "New password" : "Email"}
-              <input
-                type={mode === "update" ? "password" : "email"}
-                required
-                autoComplete={mode === "update" ? "new-password" : "email"}
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                className={inputClass}
-              />
-            </label>
-            {error && (
-              <p role="alert" className="text-doubt">
-                {error}
-              </p>
-            )}
-            <button type="submit" disabled={busy} className={buttonClass}>
-              {mode === "update" ? "Save password" : "Send reset link"}
-            </button>
-          </form>
-        )}
-        <Link href="/admin/login" className="mt-4 block text-teal hover:underline">
-          Back to sign in
-        </Link>
-      </div>
-    </main>
+    <AuthCard title={mode === "update" ? "Set a new password" : "Reset password"}>
+      {!supabaseConfigured ? (
+        <p role="alert" className="text-[15px] text-haram-text">
+          Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
+        </p>
+      ) : mode === "sent" ? (
+        <p className="text-[15px] leading-[1.55] text-body">
+          If an account exists for that email, a reset link is on its way.
+        </p>
+      ) : (
+        <form onSubmit={onSubmit} className="flex flex-col gap-4">
+          <Field
+            id="reset-value"
+            label={mode === "update" ? "New password" : "Email"}
+            type={mode === "update" ? "password" : "email"}
+            required
+            autoComplete={mode === "update" ? "new-password" : "email"}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+          {error && (
+            <p role="alert" className="text-[15px] break-words text-haram-text">
+              {error}
+            </p>
+          )}
+          <Button type="submit" disabled={busy} className="w-full">
+            {mode === "update" ? "Save password" : "Send reset link"}
+          </Button>
+        </form>
+      )}
+      <Link
+        href="/admin/login"
+        className="inline-flex min-h-11 items-center self-center text-[15px] font-semibold text-ember hover:text-ink"
+      >
+        Back to sign in
+      </Link>
+    </AuthCard>
   );
 }

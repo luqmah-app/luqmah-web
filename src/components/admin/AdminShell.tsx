@@ -12,7 +12,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
     <AuthProvider>
-      <div className="flex flex-1 flex-col bg-sand font-sans text-ink">
+      <div className="flex flex-1 flex-col bg-oat font-sans text-ink">
         {OPEN_PATHS.includes(pathname) ? children : <AdminGuard>{children}</AdminGuard>}
       </div>
     </AuthProvider>

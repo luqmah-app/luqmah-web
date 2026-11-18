@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { AsyncButton, errorMessage } from "@/components/admin/AsyncButton";
+import { DataState } from "@/components/admin/DataState";
+import { card, pageIntro, pageTitle, tableWrap, td, th } from "@/components/admin/styles";
+import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 import { apiFetch } from "@/lib/api";
 import { isAdmin, useAuth } from "@/lib/auth";
 import type { CompanyContact } from "@/lib/types";
-import { AsyncButton, errorMessage } from "@/components/admin/AsyncButton";
-import { DataState } from "@/components/admin/DataState";
 
-const field = "w-full rounded-sm border border-ink/30 bg-panel px-2 py-1.5 font-sans text-sm";
+const SOURCE: Record<CompanyContact["source"], string> = { MANUAL: "Manual", HUNTER: "Hunter" };
 
 export default function CompanyContactsPage() {
   const { token, me } = useAuth();
@@ -37,24 +40,47 @@ export default function CompanyContactsPage() {
     setVersion((v) => v + 1);
   }
 
-  if (!allowed) return <p className="font-sans">You don&apos;t have access</p>;
+  if (!allowed) return <p className="text-body">You don&apos;t have access</p>;
 
   return (
     <div>
-      <h1 className="font-display text-3xl">Company contacts</h1>
+      <div className="mb-7 flex flex-col gap-2">
+        <h1 className={pageTitle}>Contacts</h1>
+        <p className={pageIntro}>
+          Manufacturer emails by company. A manual contact always wins over one found by Hunter.
+        </p>
+      </div>
       <form
-        onSubmit={(e) => e.preventDefault()}
-        className="mt-4 flex flex-wrap items-end gap-3 border border-ink/15 bg-panel p-4"
+        onSubmit={(e: FormEvent) => e.preventDefault()}
+        aria-label="Add or edit a contact"
+        className={`${card} mb-6`}
       >
-        <label className="min-w-48 flex-1 font-sans text-sm">
-          Company
-          <input className={field} value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
-        </label>
-        <label className="min-w-48 flex-1 font-sans text-sm">
-          Email
-          <input type="email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <AsyncButton onClick={save}>Save</AsyncButton>
+        <h2 className="font-display text-[22px] leading-[1.2] font-extrabold">Add or edit a contact</h2>
+        <div className="flex flex-wrap items-start gap-3">
+          <div className="min-w-0 shrink grow basis-56">
+            <Field
+              id="contact-company"
+              label="Company"
+              value={companyName}
+              onChange={(e) => setCompanyName(e.target.value)}
+              className="w-full"
+            />
+          </div>
+          <div className="min-w-0 shrink grow basis-56">
+            <Field
+              id="contact-email"
+              label="Email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full"
+            />
+          </div>
+          {/* Lines the button up with the inputs. */}
+          <span className="mt-[34px]">
+            <AsyncButton onClick={save}>Save</AsyncButton>
+          </span>
+        </div>
       </form>
       <DataState
         loading={rows === null && !error}
@@ -62,33 +88,45 @@ export default function CompanyContactsPage() {
         empty={rows?.length === 0}
         emptyText="No contacts yet"
       >
-        <ul className="mt-4 flex flex-col gap-2">
-          {rows?.map((r) => (
-            <li
-              key={r.id}
-              className="flex flex-wrap items-center justify-between gap-3 border border-ink/15 bg-panel p-3 font-sans text-sm"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold break-words">{r.companyName}</p>
-                <p className="break-words">{r.email}</p>
-                <p className="text-ink/70">
-                  <span>{r.source}</span>
-                  {r.score !== null && <> · score <span>{r.score}</span></>}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="rounded-sm border border-ink/30 px-3 py-1.5 font-semibold"
-                onClick={() => {
-                  setCompanyName(r.companyName);
-                  setEmail(r.email);
-                }}
-              >
-                Edit
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className={tableWrap}>
+          <table className="w-full min-w-[640px] border-collapse">
+            <thead>
+              <tr>
+                <th scope="col" className={th}>Company</th>
+                <th scope="col" className={th}>Email</th>
+                <th scope="col" className={th}>Source</th>
+                <th scope="col" className={th}>Score</th>
+                <th scope="col" className={th}>
+                  <span className="sr-only">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows?.map((r) => (
+                <tr key={r.id}>
+                  <td className={`${td} font-bold break-words`}>{r.companyName}</td>
+                  <td className={`${td} break-all`}>{r.email}</td>
+                  <td className={td}>{SOURCE[r.source] ?? r.source}</td>
+                  <td className={td}>
+                    {r.score ?? <span className="text-muted">None</span>}
+                  </td>
+                  <td className={td}>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        setCompanyName(r.companyName);
+                        setEmail(r.email);
+                      }}
+                    >
+                      Edit<span className="sr-only">{` contact for ${r.companyName}`}</span>
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </DataState>
     </div>
   );

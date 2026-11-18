@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 import { ApiError } from "@/lib/api";
 
 export function errorMessage(e: unknown): string {
@@ -12,11 +13,13 @@ export function AsyncButton({
   onClick,
   children,
   className = "",
+  variant = "primary",
   disabled = false,
 }: {
   onClick: () => Promise<void>;
   children: ReactNode;
   className?: string;
+  variant?: "primary" | "secondary" | "destructive";
   /** Disabled from outside, e.g. while a sibling action in the same row is pending. */
   disabled?: boolean;
 }) {
@@ -40,17 +43,18 @@ export function AsyncButton({
   }
 
   return (
-    <span className="inline-flex flex-col gap-1">
-      <button
-        type="button"
-        onClick={run}
+    <span className="inline-flex flex-col items-start gap-1">
+      <Button
+        size="sm"
+        variant={variant}
+        onClick={() => void run()}
         disabled={pending || disabled}
-        className={`rounded-sm border border-ink/30 px-3 py-1.5 font-sans text-sm font-semibold disabled:opacity-50 ${className}`}
+        className={`whitespace-nowrap ${className}`}
       >
         {children}
-      </button>
+      </Button>
       {error && (
-        <span role="alert" className="font-sans text-xs text-haram break-words">
+        <span role="alert" className="text-[13px] break-words text-haram-text">
           {error}
         </span>
       )}

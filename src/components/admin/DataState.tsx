@@ -27,7 +27,7 @@ export function DataState({
 
   if (loading) {
     return (
-      <div role="status" className="py-8 font-sans text-ink/70">
+      <div role="status" className="py-8 text-muted">
         <p>Loading</p>
         {slow && <p>The server is waking up, this can take a minute</p>}
       </div>
@@ -35,11 +35,11 @@ export function DataState({
   }
   if (error) {
     return (
-      <p role="alert" className="py-8 font-sans text-haram break-words">
+      <p role="alert" className="py-8 break-words text-haram-text">
         {error}
       </p>
     );
   }
-  if (empty) return <p className="py-8 font-sans text-ink/70">{emptyText}</p>;
+  if (empty) return <p className="py-8 text-muted">{emptyText}</p>;
   return <>{children}</>;
 }

@@ -19,7 +19,7 @@ export async function apiFetch<T>(
   path: string,
   opts: {
     token: string;
-    method?: "GET" | "POST" | "PUT" | "PATCH";
+    method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
     query?: Query;
     body?: unknown;
   },

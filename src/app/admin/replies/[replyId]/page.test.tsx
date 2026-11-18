@@ -43,6 +43,8 @@ const product: Product = {
   flaggedIngredients: ["Gelatin"],
   disclaimers: [],
   reVerifying: false,
+  dataSource: "OPEN_FOOD_FACTS",
+  expiresAt: null,
 };
 
 /** Routes GETs by path; POSTs get `post`. */

@@ -14,7 +14,12 @@ export interface Product {
   flaggedIngredients: string[];
   disclaimers: string[];
   reVerifying: boolean;
+  dataSource: DataSource | null;
+  /** When the verdict is next re-checked. */
+  expiresAt: string | null;
 }
+
+export type DataSource = "OPEN_FOOD_FACTS" | "MANUFACTURER" | "MANUAL";
 
 export interface PendingReply {
   replyId: number;
