@@ -10,6 +10,12 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/admin",
 }));
 
+const apiFetch = vi.fn();
+vi.mock("@/lib/api", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api")>()),
+  apiFetch: (...a: unknown[]) => apiFetch(...a),
+}));
+
 const signOut = vi.fn();
 let auth: { status: string; me: Me | null; token: string | null };
 vi.mock("@/lib/auth", async (importOriginal) => ({
@@ -20,6 +26,8 @@ vi.mock("@/lib/auth", async (importOriginal) => ({
 beforeEach(() => {
   replace.mockReset();
   signOut.mockReset();
+  apiFetch.mockReset();
+  apiFetch.mockResolvedValue([]);
 });
 
 const renderGuard = () =>
@@ -32,7 +40,7 @@ const renderGuard = () =>
 const navNames = () =>
   within(screen.getByRole("navigation", { name: "Admin" }))
     .getAllByRole("link")
-    .map((a) => a.textContent);
+    .map((a) => a.getAttribute("href"));
 
 describe("AdminGuard", () => {
   it("redirects to the login page when signed out", () => {
@@ -55,21 +63,40 @@ describe("AdminGuard", () => {
     auth = { status: "signedIn", me: { email: "s@x.com", role: "SCHOLAR" }, token: "t" };
     renderGuard();
     expect(screen.getByText("secret")).toBeInTheDocument();
-    expect(navNames()).toEqual(["Replies", "Pending outreach", "Missing contacts"]);
+    expect(navNames()).toEqual(["/admin/replies", "/admin/outreach"]);
+    expect(screen.queryByText("Contacts")).toBeNull();
+    expect(screen.queryByText("Team")).toBeNull();
+    expect(screen.getByText("s@x.com")).toBeInTheDocument();
+    expect(screen.getByText("Scholar")).toBeInTheDocument();
   });
 
-  it("shows all six nav items to ADMIN", () => {
+  it("shows all four nav items to ADMIN", () => {
     auth = { status: "signedIn", me: { email: "a@x.com", role: "ADMIN" }, token: "t" };
     renderGuard();
     expect(screen.getByText("secret")).toBeInTheDocument();
     expect(navNames()).toEqual([
-      "Replies",
-      "Pending outreach",
-      "Missing contacts",
-      "No reply",
-      "Company contacts",
-      "Users",
+      "/admin/replies",
+      "/admin/outreach",
+      "/admin/company-contacts",
+      "/admin/users",
     ]);
-    expect(screen.getByRole("link", { name: "Users" })).toHaveAttribute("href", "/admin/users");
+    expect(screen.getByRole("link", { name: /^Team/ })).toHaveAttribute("href", "/admin/users");
+  });
+
+  it("shows the pending reply count on Replies to review", async () => {
+    auth = { status: "signedIn", me: { email: "a@x.com", role: "ADMIN" }, token: "t" };
+    apiFetch.mockResolvedValue([{}, {}, {}]);
+    renderGuard();
+    expect(
+      await screen.findByRole("link", { name: /^Replies to review\s*3\s*waiting$/ }),
+    ).toHaveAttribute("href", "/admin/replies");
+    expect(apiFetch).toHaveBeenCalledWith("/api/admin/replies/pending", { token: "t" });
+  });
+
+  it("signs out from the sidebar", async () => {
+    auth = { status: "signedIn", me: { email: "a@x.com", role: "ADMIN" }, token: "t" };
+    renderGuard();
+    await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(signOut).toHaveBeenCalled();
   });
 });
