@@ -1,0 +1,46 @@
+:root {
+  --lq-persimmon: #F25C2A;
+  --lq-ember: #C93F12;
+  --lq-ink: #2A1810;
+  --lq-oat: #FFF3E6;
+  --lq-butter: #FFD27A;
+  --lq-white: #FFFFFF;
+  --lq-text-muted: #6B5448;
+  --lq-text-body: #4E3A2E;
+  --lq-line: #F0E2D4;
+  --lq-field-border: #E3CBB5;
+  --lq-peach: #FFE2D2;
+  --lq-photo-placeholder: #FFE7CF;
+  --lq-camera-bg: #1C110B;
+  --lq-ink-raised: #3A2A21;
+  --lq-admin-bg: #FFF9F2;
+  --lq-on-dark-muted: #CDB8A5;
+  --lq-overlay: rgba(42, 24, 16, 0.55);
+  --lq-halal-solid: #2E9A63;
+  --lq-halal-tint: #E3F4EA;
+  --lq-halal-text: #14563A;
+  --lq-doubtful-solid: #F2B33D;
+  --lq-doubtful-tint: #FFF1CC;
+  --lq-doubtful-text: #6B4A00;
+  --lq-haram-solid: #8C1239;
+  --lq-haram-tint: #FBE3EA;
+  --lq-haram-text: #7A1535;
+  --lq-unknown-solid: #8A7768;
+  --lq-unknown-tint: #F3EAE1;
+  --lq-unknown-text: #4E3A2E;
+  --lq-font-display: 'Baloo Bhaijaan 2', system-ui, sans-serif;
+  --lq-font-body: 'Figtree', system-ui, sans-serif;
+  --lq-radius-chip: 10px;
+  --lq-radius-input: 14px;
+  --lq-radius-note: 16px;
+  --lq-radius-card: 20px;
+  --lq-radius-card-lg: 24px;
+  --lq-radius-sheet: 28px;
+  --lq-radius-pill: 999px;
+  --lq-button-height: 56px;
+  --lq-input-height: 52px;
+  --lq-container-max: 1200px;
+}
+
+/* Fonts: load from Google Fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap'); */

@@ -5,16 +5,15 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/font/google", () => {
   const font = (variable: string) => () => ({ variable });
   return {
-    Gloock: font("--font-gloock"),
-    Archivo: font("--font-archivo"),
-    Reem_Kufi: font("--font-reem-kufi"),
+    Baloo_Bhaijaan_2: font("--font-baloo"),
+    Figtree: font("--font-figtree"),
   };
 });
 
 import RootLayout from "./layout";
 
 describe("RootLayout", () => {
-  it("sets lang=en, exposes the three font variables and renders children", () => {
+  it("sets lang=en, exposes the two font variables and renders children", () => {
     render(
       <RootLayout params={Promise.resolve({})}>
         <p>page child</p>
@@ -23,11 +22,7 @@ describe("RootLayout", () => {
     );
 
     expect(document.documentElement.lang).toBe("en");
-    expect(document.documentElement).toHaveClass(
-      "--font-gloock",
-      "--font-archivo",
-      "--font-reem-kufi",
-    );
+    expect(document.documentElement).toHaveClass("--font-baloo", "--font-figtree");
     expect(screen.getByText("page child")).toBeInTheDocument();
   });
 });

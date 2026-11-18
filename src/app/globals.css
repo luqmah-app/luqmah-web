@@ -1,38 +1,92 @@
 @import "tailwindcss";
 
+/* Luqmah brand tokens, from docs/design/handoff/tokens/tokens.css (BRAND.md sections 3-6). */
 :root {
   color-scheme: light;
-  --sand: #efe6d6;
-  --sand-deep: #e4d7c0;
-  --panel: #fffcf5;
-  --ink: #2b2621;
-  --teal: #3d6b63;
-  --gold: #a98b57;
-  --halal: #2a6e5b;
-  --halal-bg: #ddede6;
-  --doubt: #b4472e;
-  --doubt-bg: #f7e3d3;
-  --haram: #7a1f1a;
-  --haram-bg: #f1d9d6;
+  --lq-persimmon: #F25C2A;
+  --lq-ember: #C93F12;
+  --lq-ink: #2A1810;
+  --lq-oat: #FFF3E6;
+  --lq-butter: #FFD27A;
+  --lq-white: #FFFFFF;
+  --lq-text-muted: #6B5448;
+  --lq-text-body: #4E3A2E;
+  --lq-line: #F0E2D4;
+  --lq-field-border: #E3CBB5;
+  --lq-peach: #FFE2D2;
+  --lq-photo-placeholder: #FFE7CF;
+  --lq-ink-raised: #3A2A21;
+  --lq-admin-bg: #FFF9F2;
+  --lq-on-dark-muted: #CDB8A5;
+  --lq-note-border: #EAD6C2;
+  --lq-overlay: rgba(42, 24, 16, 0.55);
+  --lq-halal-solid: #2E9A63;
+  --lq-halal-tint: #E3F4EA;
+  --lq-halal-text: #14563A;
+  --lq-doubtful-solid: #F2B33D;
+  --lq-doubtful-tint: #FFF1CC;
+  --lq-doubtful-text: #6B4A00;
+  --lq-haram-solid: #8C1239;
+  --lq-haram-tint: #FBE3EA;
+  --lq-haram-text: #7A1535;
+  --lq-unknown-solid: #8A7768;
+  --lq-unknown-tint: #F3EAE1;
+  --lq-unknown-text: #4E3A2E;
 }
 
-
 @theme inline {
-  --color-sand: var(--sand);
-  --color-sand-deep: var(--sand-deep);
-  --color-panel: var(--panel);
-  --color-ink: var(--ink);
-  --color-teal: var(--teal);
-  --color-gold: var(--gold);
-  --color-halal: var(--halal);
-  --color-halal-bg: var(--halal-bg);
-  --color-doubt: var(--doubt);
-  --color-doubt-bg: var(--doubt-bg);
-  --color-haram: var(--haram);
-  --color-haram-bg: var(--haram-bg);
-  --font-display: var(--font-gloock);
-  --font-sans: var(--font-archivo);
-  --font-arabic: var(--font-reem-kufi);
+  --color-persimmon: var(--lq-persimmon);
+  --color-ember: var(--lq-ember);
+  --color-ink: var(--lq-ink);
+  --color-ink-raised: var(--lq-ink-raised);
+  --color-oat: var(--lq-oat);
+  --color-butter: var(--lq-butter);
+  --color-muted: var(--lq-text-muted);
+  --color-body: var(--lq-text-body);
+  --color-line: var(--lq-line);
+  --color-field: var(--lq-field-border);
+  --color-peach: var(--lq-peach);
+  --color-photo: var(--lq-photo-placeholder);
+  --color-admin-bg: var(--lq-admin-bg);
+  --color-on-dark-muted: var(--lq-on-dark-muted);
+  --color-note-border: var(--lq-note-border);
+  --color-halal-solid: var(--lq-halal-solid);
+  --color-halal-tint: var(--lq-halal-tint);
+  --color-halal-text: var(--lq-halal-text);
+  --color-doubtful-solid: var(--lq-doubtful-solid);
+  --color-doubtful-tint: var(--lq-doubtful-tint);
+  --color-doubtful-text: var(--lq-doubtful-text);
+  --color-haram-solid: var(--lq-haram-solid);
+  --color-haram-tint: var(--lq-haram-tint);
+  --color-haram-text: var(--lq-haram-text);
+  --color-unknown-solid: var(--lq-unknown-solid);
+  --color-unknown-tint: var(--lq-unknown-tint);
+  --color-unknown-text: var(--lq-unknown-text);
+
+  /* shortcut: old names mapped onto the new palette so pages not yet rebuilt still render;
+     remove once steps 3-5 of the rebrand replace every page */
+  --color-sand: var(--lq-oat);
+  --color-sand-deep: var(--lq-peach);
+  --color-panel: var(--lq-white);
+  --color-teal: var(--lq-ember);
+  --color-gold: var(--lq-field-border);
+  --color-halal: var(--lq-halal-text);
+  --color-halal-bg: var(--lq-halal-tint);
+  --color-doubt: var(--lq-doubtful-text);
+  --color-doubt-bg: var(--lq-doubtful-tint);
+  --color-haram: var(--lq-haram-solid);
+  --color-haram-bg: var(--lq-haram-tint);
+
+  --font-display: var(--font-baloo), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-arabic: var(--font-baloo), system-ui, sans-serif;
+
+  --radius-chip: 10px;
+  --radius-input: 14px;
+  --radius-note: 16px;
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+  --radius-sheet: 28px;
 
   --animate-row-in: row-in 420ms cubic-bezier(0.16,1,0.3,1) both;
   --animate-tag-land: tag-land 420ms cubic-bezier(0.16,1,0.3,1) both;
@@ -52,17 +106,17 @@
 }
 
 body {
-  background: var(--sand);
-  color: var(--ink);
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  background: var(--lq-oat);
+  color: var(--lq-ink);
+  font-family: var(--font-sans);
 }
 
 ::selection {
-  background: var(--teal);
-  color: var(--panel);
+  background: var(--lq-butter);
+  color: var(--lq-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--lq-ink);
   outline-offset: 3px;
 }

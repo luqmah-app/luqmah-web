@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Lattice } from "@/components/site/Lattice";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -29,7 +28,6 @@ function EmailUs({ lead }: { lead: string }) {
 export default function Privacy() {
   return (
     <div className="relative isolate flex flex-1 flex-col">
-      <Lattice />
       <SiteHeader />
       <main className="mx-auto w-full max-w-[65ch] flex-1 px-4 pt-10 pb-16 sm:px-6 lg:pt-14">
         <article className="bg-panel px-5 py-8 text-lg leading-relaxed text-ink outline-1 outline-offset-4 outline-gold sm:px-10 sm:py-10">

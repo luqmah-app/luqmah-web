@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HalalFactsPanel } from "@/components/HalalFactsPanel";
-import { Lattice } from "@/components/site/Lattice";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
@@ -14,7 +13,6 @@ const EXAMPLE_ROWS = [
 export default function Home() {
   return (
     <div className="relative isolate flex flex-1 flex-col">
-      <Lattice />
       <SiteHeader />
       <main className="mx-auto grid w-full max-w-[1440px] flex-1 content-start gap-14 px-6 pt-10 pb-16 lg:grid-cols-[600px_1fr] lg:gap-[84px] lg:px-20 lg:pt-[46px]">
         <section>
