@@ -1,25 +1,33 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 
+const navLink =
+  "inline-flex min-h-11 items-center px-1 text-base font-semibold text-ink no-underline hover:text-ember";
+
 export function SiteHeader() {
   return (
-    <header className="border-b-[6px] border-gold bg-sand-deep">
-      <nav
-        aria-label="Main"
-        className="flex h-16 items-center justify-between gap-3 px-4 lg:h-[76px] lg:px-20"
-      >
-        <Link href="/" aria-label="Luqmah home">
+    <header className="border-b border-line bg-oat px-6 py-4">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <Link href="/" aria-label="Luqmah home" className="inline-flex">
           <Logo />
         </Link>
-        <div className="flex gap-3 font-sans text-[13px] font-semibold whitespace-nowrap opacity-85 sm:gap-9 sm:text-base">
-          <Link href="/how-verdicts-work" className="hover:underline">
+        <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Link href="/how-verdicts-work" className={navLink}>
             How verdicts work
           </Link>
-          <Link href="/privacy" className="hover:underline">
-            Privacy
-          </Link>
-        </div>
-      </nav>
+          {/* placeholder: no donate page yet */}
+          <a href="#" className={navLink}>
+            Donate
+          </a>
+          {/* placeholder: App Store and Google Play links not live yet */}
+          <a
+            href="#"
+            className="inline-flex min-h-11 items-center rounded-full bg-persimmon px-5 text-base font-bold text-ink no-underline"
+          >
+            Get the app
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }
