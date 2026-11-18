@@ -109,18 +109,31 @@ describe("ReviewReplyPage", () => {
     expect(push).toHaveBeenCalledWith("/admin/replies");
   });
 
-  it("sends no reason when it is left blank", async () => {
+  it("requires a reason for a different verdict", async () => {
     mockApi([reply()]);
     render(<ReviewReplyPage />);
     await userEvent.click(await screen.findByRole("radio", { name: /Set a different verdict/ }));
+    await userEvent.type(screen.getByLabelText("Reason users will see"), "   ");
     await userEvent.click(screen.getByRole("button", { name: "Approve: Halal" }));
-    expect(posts()[0][1].query).toEqual({ status: "HALAL", reason: undefined });
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter the reason users will see.");
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("asks before rejecting, and Cancel calls nothing", async () => {
+    mockApi([reply()]);
+    render(<ReviewReplyPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Reject reply" }));
+    expect(screen.getByText(/Reject this reply\?/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(posts()).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Reject reply" })).toBeInTheDocument();
   });
 
   it("rejects the reply", async () => {
     mockApi([reply()], () => Promise.resolve("Reply rejected"));
     render(<ReviewReplyPage />);
     await userEvent.click(await screen.findByRole("button", { name: "Reject reply" }));
+    await userEvent.click(screen.getByRole("button", { name: "Yes, reject" }));
     expect(posts()).toEqual([
       ["/api/admin/replies/5/reject", { token: "tok", method: "POST", query: undefined }],
     ]);
@@ -145,13 +158,13 @@ describe("ReviewReplyPage", () => {
     let resolve!: (v: unknown) => void;
     mockApi([reply()], () => new Promise((r) => (resolve = r)));
     render(<ReviewReplyPage />);
-    const reject = await screen.findByRole("button", { name: "Reject reply" });
-    const approve = screen.getByRole("button", { name: "Approve: Halal" });
+    await userEvent.click(await screen.findByRole("button", { name: "Reject reply" }));
+    const reject = screen.getByRole("button", { name: "Yes, reject" });
+    const cancel = screen.getByRole("button", { name: "Cancel" });
     await userEvent.click(reject);
     expect(reject).toBeDisabled();
-    expect(approve).toBeDisabled();
+    expect(cancel).toBeDisabled();
     await userEvent.click(reject);
-    await userEvent.click(approve);
     expect(posts()).toHaveLength(1);
     await act(async () => resolve("Reply rejected"));
   });
@@ -159,10 +172,12 @@ describe("ReviewReplyPage", () => {
   it("shows the error and re-enables the buttons on failure", async () => {
     mockApi([reply()], () => Promise.reject(new TypeError("down")));
     render(<ReviewReplyPage />);
-    const reject = await screen.findByRole("button", { name: "Reject reply" });
+    await userEvent.click(await screen.findByRole("button", { name: "Reject reply" }));
+    const reject = screen.getByRole("button", { name: "Yes, reject" });
     await userEvent.click(reject);
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not reach the server");
     expect(reject).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.getByRole("button", { name: "Approve: Halal" })).toBeEnabled();
     expect(push).not.toHaveBeenCalled();
   });
@@ -176,8 +191,9 @@ describe("ReviewReplyPage", () => {
     expect(await screen.findByRole("radio", { name: /Set a different verdict/ })).toBeChecked();
     expect(screen.queryByRole("radio", { name: /Approve the suggestion/ })).toBeNull();
     // Starts on the current verdict when there is no usable suggestion.
+    await userEvent.type(screen.getByLabelText("Reason users will see"), "Checked");
     await userEvent.click(screen.getByRole("button", { name: "Approve: Doubtful" }));
-    expect(posts()[0][1].query).toEqual({ status: "DOUBTFUL", reason: undefined });
+    expect(posts()[0][1].query).toEqual({ status: "DOUBTFUL", reason: "Checked" });
   });
 
   it("shows the load error", async () => {

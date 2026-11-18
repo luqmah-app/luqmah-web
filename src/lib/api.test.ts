@@ -48,7 +48,7 @@ describe("apiFetch", () => {
     fetchMock.mockResolvedValue(json({}));
     await apiFetch("/x", { token: "t" });
     expect(fetchMock.mock.calls[0][0]).toBe(
-      "https://luqmah-backend.onrender.com/x",
+      "https://api.luqmah.app/x",
     );
   });
 

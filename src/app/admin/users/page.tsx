@@ -16,14 +16,27 @@ const ROLES: [Role, string][] = [
 ];
 const cardTitle = "font-display text-[22px] leading-[1.2] font-extrabold";
 
-function RoleForm({ token }: { token: string }) {
+function RoleForm({ token, myEmail }: { token: string; myEmail: string }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("USER");
+  const [missing, setMissing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState<string | null>(null);
+  const target = email.trim();
+  const self = target.toLowerCase() === myEmail.toLowerCase();
 
   async function setUserRole() {
     setDone(null);
-    const target = email.trim();
+    if (!target) {
+      setMissing(true);
+      return;
+    }
+    setMissing(false);
+    // Making someone an admin, or changing your own role, gets a second look first.
+    if (!confirming && (role === "ADMIN" || self)) {
+      setConfirming(true);
+      return;
+    }
     try {
       await apiFetch(`/api/admin/users/${encodeURIComponent(target)}/role`, {
         token,
@@ -35,6 +48,7 @@ function RoleForm({ token }: { token: string }) {
         throw new ApiError(404, "No user with that email. They need to sign up in the app first.");
       throw e;
     }
+    setConfirming(false);
     setDone(`${target} is now ${ROLES.find(([r]) => r === role)![1]}`);
   }
 
@@ -50,7 +64,11 @@ function RoleForm({ token }: { token: string }) {
             label="Email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            error={missing ? "Enter the account's email." : undefined}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setConfirming(false);
+            }}
             className="w-full"
           />
         </div>
@@ -62,7 +80,10 @@ function RoleForm({ token }: { token: string }) {
             id="role-select"
             className={select}
             value={role}
-            onChange={(e) => setRole(e.target.value as Role)}
+            onChange={(e) => {
+              setRole(e.target.value as Role);
+              setConfirming(false);
+            }}
           >
             {ROLES.map(([value, text]) => (
               <option key={value} value={value}>
@@ -72,10 +93,29 @@ function RoleForm({ token }: { token: string }) {
           </select>
         </div>
         {/* Lines the button up with the inputs. */}
-        <span className="mt-[34px]">
-          <AsyncButton onClick={setUserRole}>Set role</AsyncButton>
-        </span>
+        {!confirming && (
+          <span className="mt-[34px]">
+            <AsyncButton onClick={setUserRole}>Set role</AsyncButton>
+          </span>
+        )}
       </div>
+      {confirming && (
+        <div className="flex flex-col gap-3 rounded-note border-2 border-haram-solid bg-haram-tint p-4">
+          <p className="text-[15px] font-bold break-words text-haram-text">
+            {self
+              ? `Change your own role to ${ROLES.find(([r]) => r === role)![1]}?${role === "ADMIN" ? "" : " You will lose admin access."}`
+              : `Make ${target} an admin? Admins can change roles and delete accounts.`}
+          </p>
+          <div className="flex flex-wrap items-start gap-2.5">
+            <AsyncButton variant="destructive" onClick={setUserRole}>
+              Yes, set role
+            </AsyncButton>
+            <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
       {done && (
         <p role="status" className="text-[15px] break-words text-body">
           {done}
@@ -184,7 +224,7 @@ export default function UsersPage() {
         </p>
       </div>
       <div className="flex flex-col gap-6">
-        <RoleForm token={token!} />
+        <RoleForm token={token!} myEmail={me!.email} />
         <DeleteForm token={token!} />
       </div>
     </div>

@@ -112,7 +112,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="cursor-pointer self-start font-semibold text-oat underline hover:text-butter"
+            className="inline-flex min-h-11 cursor-pointer items-center self-start font-semibold text-oat underline hover:text-butter"
           >
             Sign out
           </button>

@@ -96,7 +96,7 @@ export default function Privacy() {
                 <strong>Supabase:</strong> account sign-in and our database.
               </li>
               <li>
-                <strong>Render:</strong> hosts our server.
+                <strong>OVHcloud:</strong> hosts our servers.
               </li>
               <li>
                 <strong>Cloudflare:</strong> network protection and delivery.

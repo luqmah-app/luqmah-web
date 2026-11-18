@@ -48,7 +48,7 @@ function serve(over: Record<string, unknown> = {}) {
   });
 }
 
-const tab = (name: RegExp) => screen.getByRole("tab", { name });
+const tab = (name: RegExp) => within(screen.getByRole("group", { name: "Outreach lists" })).getByRole("button", { name });
 const calls = (path: string) => apiFetch.mock.calls.filter((c) => c[0] === path);
 
 beforeEach(() => {
@@ -64,7 +64,7 @@ describe("OutreachPage tabs", () => {
     await waitFor(() => expect(tab(/No reply/)).toHaveTextContent("1"));
     expect(tab(/Ready to send/)).toHaveTextContent("2");
     expect(tab(/Missing contact/)).toHaveTextContent("2");
-    expect(tab(/Ready to send/)).toHaveAttribute("aria-selected", "true");
+    expect(tab(/Ready to send/)).toHaveAttribute("aria-pressed", "true");
   });
 
   it("hides No reply from a scholar and never fetches it", async () => {
@@ -72,8 +72,9 @@ describe("OutreachPage tabs", () => {
     serve();
     render(<OutreachPage />);
     await screen.findByText("Gummy Bears");
-    expect(screen.getAllByRole("tab")).toHaveLength(2);
-    expect(screen.queryByRole("tab", { name: /No reply/ })).toBeNull();
+    const group = screen.getByRole("group", { name: "Outreach lists" });
+    expect(within(group).getAllByRole("button")).toHaveLength(2);
+    expect(within(group).queryByRole("button", { name: /No reply/ })).toBeNull();
     expect(calls("/api/admin/outreach/no-reply")).toHaveLength(0);
   });
 });
@@ -189,6 +190,7 @@ describe("No reply", () => {
   it("resends with resend=true and removes the row", async () => {
     await open();
     await userEvent.click(screen.getByRole("button", { name: "Resend" }));
+    await userEvent.click(screen.getByRole("button", { name: "Yes, resend" }));
     expect(apiFetch).toHaveBeenLastCalledWith("/api/products/24/send-manufacturer-email", {
       token: "tok",
       method: "POST",
@@ -198,10 +200,21 @@ describe("No reply", () => {
     expect(screen.getByText("Nothing waiting")).toBeInTheDocument();
   });
 
+  it("asks before resending, and Cancel calls nothing", async () => {
+    await open();
+    const before = apiFetch.mock.calls.length;
+    await userEvent.click(screen.getByRole("button", { name: "Resend" }));
+    expect(screen.getByText("Email c@crunch.co again?")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(apiFetch.mock.calls.length).toBe(before);
+    expect(screen.getByRole("button", { name: "Resend" })).toBeInTheDocument();
+  });
+
   it("keeps the row and shows the error when the resend fails", async () => {
     await open();
     apiFetch.mockRejectedValueOnce(new ApiError(502, "bad gateway"));
     await userEvent.click(screen.getByRole("button", { name: "Resend" }));
+    await userEvent.click(screen.getByRole("button", { name: "Yes, resend" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Email failed to send");
     expect(screen.getByText("Wafers")).toBeInTheDocument();
   });

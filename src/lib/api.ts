@@ -24,9 +24,10 @@ export async function apiFetch<T>(
     body?: unknown;
   },
 ): Promise<T> {
-  const base = (
-    process.env.NEXT_PUBLIC_API_BASE_URL || "https://luqmah-backend.onrender.com"
-  ).replace(/\/+$/, "");
+  const base = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.luqmah.app").replace(
+    /\/+$/,
+    "",
+  );
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(opts.query ?? {})) {
     if (v !== undefined) params.set(k, String(v));

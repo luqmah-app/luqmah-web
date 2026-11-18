@@ -75,7 +75,7 @@ const STEPS = [
 /** The app's Doubtful verdict screen (design-source/Result.dc.html) with its sample data. A static picture. */
 function ExampleVerdictScreen() {
   return (
-    <figure className="m-0 flex h-[844px] w-[390px] max-w-full flex-col overflow-hidden rounded-[52px] bg-oat shadow-[0_0_0_10px_#2A1810,0_40px_80px_rgba(42,24,16,0.22)]">
+    <figure className="m-0 flex h-[844px] w-[390px] max-w-full flex-col overflow-hidden rounded-[52px] bg-oat shadow-[0_0_0_10px_var(--lq-ink),0_40px_80px_rgba(42,24,16,0.22)]">
       <figcaption className="sr-only">Example: the Doubtful verdict screen in the app, with sample data.</figcaption>
       <div className="flex shrink-0 items-center justify-between px-4 pt-[52px] pb-2">
         <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full bg-white">
@@ -224,7 +224,7 @@ export default function Home() {
           <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8">
             <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3.5">
               <h2 className={h2}>Free, with no ads</h2>
-              <p className="max-w-[40rem] text-lg leading-[1.6] text-[#E8D2BE]">
+              <p className="max-w-[40rem] text-lg leading-[1.6] text-on-dark-body">
                 Luqmah is built by volunteers and funded by donations. Your support pays for the servers and the
                 emails we send to manufacturers.
               </p>

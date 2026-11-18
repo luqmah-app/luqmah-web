@@ -36,7 +36,7 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
-      <div className="mx-auto mt-8 max-w-[1200px] border-t border-[#4A372C] pt-5 text-[13px] leading-normal text-on-dark-muted">
+      <div className="mx-auto mt-8 max-w-[1200px] border-t border-on-dark-line pt-5 text-[13px] leading-normal text-on-dark-muted">
         © {new Date().getFullYear()} Luqmah · Ingredient data from Open Food Facts, available under the
         Open Database License.
       </div>

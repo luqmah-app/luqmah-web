@@ -12,7 +12,7 @@ vi.mock("@/lib/api", async (importOriginal) => ({
 let role = "ADMIN";
 vi.mock("@/lib/auth", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/auth")>()),
-  useAuth: () => ({ token: "tok", me: { role } }),
+  useAuth: () => ({ token: "tok", me: { role, email: "me@x.com" } }),
 }));
 
 beforeEach(() => {
@@ -23,9 +23,9 @@ beforeEach(() => {
 const roleCard = () => screen.getByRole("region", { name: "Change a role" });
 const deleteCard = () => screen.getByRole("region", { name: "Delete an account" });
 
-async function fill() {
-  await userEvent.type(within(roleCard()).getByLabelText("Email"), "a+b@x.com");
-  await userEvent.selectOptions(screen.getByLabelText("Role"), "SCHOLAR");
+async function fill(email = "a+b@x.com", to = "SCHOLAR") {
+  await userEvent.type(within(roleCard()).getByLabelText("Email"), email);
+  await userEvent.selectOptions(screen.getByLabelText("Role"), to);
   await userEvent.click(screen.getByRole("button", { name: "Set role" }));
 }
 
@@ -54,6 +54,33 @@ describe("UsersPage roles", () => {
     expect(
       await screen.findByText("No user with that email. They need to sign up in the app first."),
     ).toBeInTheDocument();
+  });
+
+  it("asks for an email first", async () => {
+    render(<UsersPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Set role" }));
+    expect(within(roleCard()).getByText("Enter the account's email.")).toBeInTheDocument();
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it("confirms before making someone an admin", async () => {
+    apiFetch.mockResolvedValueOnce({});
+    render(<UsersPage />);
+    await fill("a@x.com", "ADMIN");
+    expect(apiFetch).not.toHaveBeenCalled();
+    expect(screen.getByText(/Make a@x\.com an admin\?/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Yes, set role" }));
+    expect(apiFetch).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText("a@x.com is now Admin")).toBeInTheDocument();
+  });
+
+  it("confirms before changing your own role, and Cancel calls nothing", async () => {
+    render(<UsersPage />);
+    await fill("Me@x.com", "USER");
+    expect(screen.getByText(/Change your own role to User\? You will lose admin access\./)).toBeInTheDocument();
+    await userEvent.click(within(roleCard()).getByRole("button", { name: "Cancel" }));
+    expect(apiFetch).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Set role" })).toBeInTheDocument();
   });
 
   it("tells a scholar they have no access", () => {

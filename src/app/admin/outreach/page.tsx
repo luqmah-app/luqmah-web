@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AsyncButton, errorMessage } from "@/components/admin/AsyncButton";
 import { DataState } from "@/components/admin/DataState";
 import { pageIntro, pageTitle, tableWrap, td, th } from "@/components/admin/styles";
+import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAdmin, useAuth } from "@/lib/auth";
@@ -41,6 +42,28 @@ function ProductCell({ id, name, company }: { id: number; name: string; company:
       </Link>
       <div className="text-[13px] text-muted">{company || "Unknown company"}</div>
     </td>
+  );
+}
+
+/** Resend asks first: it emails the manufacturer again and restarts the 7-day clock. */
+function ResendButton({ email, onResend }: { email: string; onResend: () => Promise<void> }) {
+  const [confirming, setConfirming] = useState(false);
+  if (!confirming)
+    return (
+      <Button variant="secondary" size="sm" onClick={() => setConfirming(true)}>
+        Resend
+      </Button>
+    );
+  return (
+    <div className="flex flex-col gap-2.5">
+      <p className="text-sm font-bold break-words">Email {email || "the manufacturer"} again?</p>
+      <div className="flex flex-wrap items-start gap-2">
+        <AsyncButton onClick={onResend}>Yes, resend</AsyncButton>
+        <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
+          Cancel
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -177,8 +200,8 @@ export default function OutreachPage() {
       </div>
 
       <div
-        role="tablist"
-        aria-label="Outreach"
+        role="group"
+        aria-label="Outreach lists"
         className="mb-6 flex flex-wrap gap-x-6 gap-y-1 border-b border-line"
       >
         {tabs.map((t) => {
@@ -187,10 +210,7 @@ export default function OutreachPage() {
             <button
               key={t.id}
               type="button"
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={on}
-              aria-controls={`outreach-${t.id}`}
+              aria-pressed={on}
               onClick={() => setTab(t.id)}
               className={`flex h-12 cursor-pointer items-center gap-2 border-b-[3px] px-0.5 text-base text-ink ${on ? "border-persimmon font-extrabold" : "border-transparent font-semibold"}`}
             >
@@ -205,7 +225,7 @@ export default function OutreachPage() {
         })}
       </div>
 
-      <div role="tabpanel" id={`outreach-${tab}`} aria-labelledby={`tab-${tab}`}>
+      <div>
         {tab === "ready" && (
           <DataState
             loading={ready.rows === null && !ready.error}
@@ -312,9 +332,10 @@ export default function OutreachPage() {
                         {r.daysWaiting} {r.daysWaiting === 1 ? "day" : "days"}
                       </td>
                       <td className={td}>
-                        <AsyncButton variant="secondary" onClick={() => send(r.productId, true)}>
-                          Resend
-                        </AsyncButton>
+                        <ResendButton
+                          email={r.manufacturerEmail}
+                          onResend={() => send(r.productId, true)}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -328,8 +349,8 @@ export default function OutreachPage() {
       {tab === "no-reply" && admin && (
         <p className="mt-4 flex items-center gap-2 text-sm text-muted">
           <Info size={18} aria-hidden="true" className="shrink-0" />
-          If an address bounced, fix it on the product first, then resend. Resending restarts the
-          7-day clock.
+          Resend only if the address works: a bounced address needs a new contact, which can&apos;t
+          be changed here. Resending restarts the 7-day clock.
         </p>
       )}
     </div>

@@ -88,6 +88,8 @@ export default function ReviewReplyPage() {
   const [mode, setMode] = useState<Mode>("accept");
   const [status, setStatus] = useState<ProductStatus>("HALAL");
   const [reason, setReason] = useState("");
+  const [reasonMissing, setReasonMissing] = useState(false);
+  const [confirmReject, setConfirmReject] = useState(false);
   // One decision at a time: the backend has no lock against a second approve or reject.
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false); // blocks a second click before React re-renders
@@ -139,7 +141,7 @@ export default function ReviewReplyPage() {
   const back = (
     <Link
       href="/admin/replies"
-      className="mb-[18px] inline-flex items-center gap-1.5 text-[15px] font-semibold text-ember hover:text-ink"
+      className="mb-[18px] inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ember hover:text-ink"
     >
       <ArrowLeft size={16} aria-hidden="true" />
       Replies to review
@@ -305,29 +307,62 @@ export default function ReviewReplyPage() {
                           id="review-reason"
                           rows={3}
                           value={reason}
-                          onChange={(e) => setReason(e.target.value)}
-                          placeholder="Optional. Replaces the current reason."
-                          className="box-border resize-y rounded-input border-[1.5px] border-field bg-white px-3.5 py-3 font-sans text-[15px] text-ink focus:border-2 focus:border-ink focus-visible:outline-none!"
+                          onChange={(e) => {
+                            setReason(e.target.value);
+                            setReasonMissing(false);
+                          }}
+                          placeholder="Required. Replaces the current reason."
+                          aria-invalid={reasonMissing || undefined}
+                          aria-describedby={reasonMissing ? "review-reason-error" : undefined}
+                          className={`box-border resize-y rounded-input bg-white px-3.5 py-3 font-sans text-[15px] text-ink ${reasonMissing ? "border-2 border-haram-solid" : "border-[1.5px] border-field focus:border-2 focus:border-ink focus-visible:outline-none!"}`}
                         />
+                        {reasonMissing && (
+                          <p id="review-reason-error" role="alert" className="text-[13px] text-haram-text">
+                            Enter the reason users will see.
+                          </p>
+                        )}
                       </div>
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-2.5">
-                    <Button
-                      disabled={busy}
-                      onClick={() =>
-                        void (mode === "accept" && suggested
-                          ? decide("approve")
-                          : decide("approve", { status, reason: reason.trim() || undefined }))
-                      }
-                    >
-                      Approve: {VERDICT[mode === "accept" && suggested ? suggested : status].label}
-                    </Button>
-                    <Button variant="secondary" disabled={busy} onClick={() => void decide("reject")}>
-                      Reject reply
-                    </Button>
-                  </div>
+                  {!confirmReject && (
+                    <div className="flex flex-wrap gap-2.5">
+                      <Button
+                        disabled={busy}
+                        onClick={() => {
+                          if (mode === "accept" && suggested) return void decide("approve");
+                          // A different verdict needs its own reason, same as a product override.
+                          if (!reason.trim()) return setReasonMissing(true);
+                          void decide("approve", { status, reason: reason.trim() });
+                        }}
+                      >
+                        Approve: {VERDICT[mode === "accept" && suggested ? suggested : status].label}
+                      </Button>
+                      <Button variant="secondary" disabled={busy} onClick={() => setConfirmReject(true)}>
+                        Reject reply
+                      </Button>
+                    </div>
+                  )}
+                  {confirmReject && (
+                    <div className="flex flex-col gap-3 rounded-note border-2 border-haram-solid bg-haram-tint p-4">
+                      <p className="text-[15px] font-bold text-haram-text">
+                        Reject this reply? The current verdict stays as it is.
+                      </p>
+                      <div className="flex flex-wrap items-start gap-2.5">
+                        <Button variant="destructive" size="sm" disabled={busy} onClick={() => void decide("reject")}>
+                          Yes, reject
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          disabled={busy}
+                          onClick={() => setConfirmReject(false)}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   {actionError && (
                     <p role="alert" className="text-sm break-words text-haram-text">
                       {actionError}

@@ -18,6 +18,8 @@
   --lq-ink-raised: #3A2A21;
   --lq-admin-bg: #FFF9F2;
   --lq-on-dark-muted: #CDB8A5;
+  --lq-on-dark-body: #E8D2BE;
+  --lq-on-dark-line: #4A372C;
   --lq-note-border: #EAD6C2;
   --lq-overlay: rgba(42, 24, 16, 0.55);
   --lq-halal-solid: #2E9A63;
@@ -49,6 +51,8 @@
   --color-photo: var(--lq-photo-placeholder);
   --color-admin-bg: var(--lq-admin-bg);
   --color-on-dark-muted: var(--lq-on-dark-muted);
+  --color-on-dark-body: var(--lq-on-dark-body);
+  --color-on-dark-line: var(--lq-on-dark-line);
   --color-note-border: var(--lq-note-border);
   --color-halal-solid: var(--lq-halal-solid);
   --color-halal-tint: var(--lq-halal-tint);
