@@ -53,7 +53,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
     return (
       <main className="mx-auto mt-16 w-full max-w-md px-4">
         <div className="rounded-card border border-line bg-white p-8">
-          <h1 className="font-display text-[32px] leading-[1.1] font-extrabold">
+          <h1 className="font-display text-[28px] leading-[1.15] font-extrabold">
             You don&apos;t have access
           </h1>
           <p className="mt-3 text-[15px] break-words text-body">
@@ -70,7 +70,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
   const admin = isAdmin(me);
   return (
     <div className="flex flex-1 flex-wrap bg-admin-bg text-ink">
-      <aside className="box-border flex shrink grow basis-60 flex-col gap-7 bg-ink px-4 py-7 text-oat">
+      <aside className="box-border flex shrink grow basis-56 flex-col gap-6 bg-ink px-3 py-6 text-oat">
         <div className="flex flex-col gap-2.5 px-2">
           <Link href="/admin/replies" aria-label="Luqmah admin home" className="self-start">
             <Logo lockup="latin" variant="reverse" width={140} />
@@ -87,9 +87,9 @@ export function AdminGuard({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-oat no-underline hover:bg-ink-raised aria-[current=page]:bg-ink-raised"
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[15px] font-semibold text-oat no-underline hover:bg-ink-raised aria-[current=page]:bg-ink-raised"
               >
-                <Icon size={20} aria-hidden="true" />
+                <Icon size={18} aria-hidden="true" />
                 {item.label}
                 {item.href === "/admin/replies" && !!pending && (
                   <span className="ml-auto box-border flex h-6 min-w-6 items-center justify-center rounded-xl bg-persimmon px-2 text-[13px] font-bold text-ink">
@@ -118,7 +118,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
           </button>
         </div>
       </aside>
-      <main className="box-border min-w-0 shrink grow-[999] basis-[560px] px-[clamp(20px,4vw,56px)] py-10">
+      <main className="box-border min-w-0 shrink grow-[999] basis-[560px] px-[clamp(16px,3.5vw,40px)] py-8">
         {children}
       </main>
     </div>

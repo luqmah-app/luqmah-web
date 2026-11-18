@@ -6,7 +6,7 @@ const footerLink =
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink px-6 py-12 text-oat">
+    <footer className="bg-ink px-6 py-10 text-oat">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-start justify-between gap-x-12 gap-y-6">
         <div className="flex flex-col gap-3.5">
           <Logo variant="reverse" />
@@ -36,7 +36,7 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
-      <div className="mx-auto mt-8 max-w-[1200px] border-t border-on-dark-line pt-5 text-[13px] leading-normal text-on-dark-muted">
+      <div className="mx-auto mt-6 max-w-[1200px] border-t border-on-dark-line pt-5 text-[13px] leading-normal text-on-dark-muted">
         © {new Date().getFullYear()} Luqmah · Ingredient data from Open Food Facts, available under the
         Open Database License.
       </div>

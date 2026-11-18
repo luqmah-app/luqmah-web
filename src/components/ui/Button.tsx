@@ -13,7 +13,8 @@ const VARIANT: Record<Variant, string> = {
 };
 
 const SIZE: Record<Size, string> = {
-  md: "h-14 px-[26px] text-[19px]",
+  // 56px on phones (BRAND.md touch target), compact 48px from lg up.
+  md: "h-14 px-6 text-lg lg:h-12 lg:px-5 lg:text-[17px]",
   sm: "h-10 px-4 text-[15px]",
 };
 

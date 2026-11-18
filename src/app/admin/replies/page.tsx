@@ -65,7 +65,7 @@ export default function RepliesPage() {
     <div>
       <div className="mb-7 flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <h1 className="font-display text-4xl leading-[1.1] font-extrabold">Replies to review</h1>
+          <h1 className="font-display text-[length:clamp(1.75rem,1.4rem+0.8vw,2rem)] leading-[1.15] font-extrabold">Replies to review</h1>
           <p className="max-w-[46rem] text-base leading-[1.55] text-body">
             Manufacturer replies with the AI&apos;s suggested verdict. Nothing changes until a scholar
             or admin approves.

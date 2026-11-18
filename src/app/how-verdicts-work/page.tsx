@@ -9,10 +9,10 @@ import type { ProductStatus } from "@/lib/types";
 
 export const metadata: Metadata = { title: "How verdicts work | Luqmah" };
 
-const h2 = "font-display text-[length:clamp(2rem,4vw,2.75rem)] leading-[1.1] font-extrabold";
-const h3 = "font-display text-[22px] leading-[1.2] font-extrabold";
-const lead = "max-w-[42rem] text-lg leading-[1.6] text-body";
-const grid = "grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5";
+const h2 = "font-display text-[length:clamp(1.75rem,1.2rem+1.2vw,2.25rem)] leading-[1.15] font-extrabold";
+const h3 = "font-display text-xl leading-[1.25] font-extrabold";
+const lead = "max-w-[42rem] text-[17px] leading-[1.6] text-body";
+const grid = "grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4 md:gap-5";
 
 const VERDICTS: { status: ProductStatus; text: string }[] = [
   {
@@ -69,21 +69,21 @@ export default function HowVerdictsWork() {
     <div className="flex flex-1 flex-col bg-oat text-ink">
       <SiteHeader />
       <main>
-        <section className="px-6 pt-[72px] pb-16">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-5">
-            <p className="text-sm font-bold tracking-[0.12em] text-ember uppercase">How verdicts work</p>
-            <h1 className="max-w-[52rem] font-display text-[length:clamp(2.5rem,5.5vw,4rem)] leading-[1.05] font-extrabold">
+        <section className="px-6 pt-12 pb-12 md:pt-16 md:pb-14">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
+            <p className="text-[13px] font-bold tracking-[0.12em] text-ember uppercase">How verdicts work</p>
+            <h1 className="max-w-[48rem] font-display text-[length:clamp(2.125rem,1.2rem+2.4vw,3.25rem)] leading-[1.08] font-extrabold">
               Every verdict has a reason you can check.
             </h1>
-            <p className="max-w-[42rem] text-xl leading-[1.6] text-body">
+            <p className="max-w-[42rem] text-[17px] leading-[1.6] text-body lg:text-lg">
               Luqmah checks each ingredient against a list curated by scholars. When a source can’t be confirmed, we
               say so, ask the manufacturer, and a person makes the final call.
             </p>
           </div>
         </section>
 
-        <section className="bg-white px-6 py-[88px]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-7">
+        <section className="bg-white px-6 py-14 md:py-20">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
             <h2 className={h2}>The three verdicts</h2>
             <div className={grid}>
               {VERDICTS.map(({ status, text }) => {
@@ -94,20 +94,20 @@ export default function HowVerdictsWork() {
                     key={status}
                     className="flex flex-col overflow-hidden rounded-card-lg border border-line bg-white"
                   >
-                    <div className={`flex items-center gap-3 px-6 py-5 ${v.tint}`}>
+                    <div className={`flex items-center gap-3 px-5 py-4 ${v.tint}`}>
                       <span
                         className={`flex size-10 shrink-0 items-center justify-center rounded-full ${v.solid} ${v.iconColor}`}
                       >
                         <Icon size={22} strokeWidth={2.6} aria-hidden="true" />
                       </span>
-                      <h3 className={`font-display text-[26px] font-extrabold ${v.text}`}>{v.label}</h3>
+                      <h3 className={`font-display text-[22px] font-extrabold ${v.text}`}>{v.label}</h3>
                     </div>
-                    <p className="px-6 pt-5 pb-6 text-base leading-[1.6] text-body">{text}</p>
+                    <p className="px-5 pt-4 pb-5 text-base leading-[1.6] text-body">{text}</p>
                   </div>
                 );
               })}
             </div>
-            <div className="flex items-start gap-3 rounded-card bg-oat px-5 py-[18px]">
+            <div className="flex items-start gap-3 rounded-card bg-oat px-5 py-4">
               <Info size={22} className="shrink-0" aria-hidden="true" />
               <p className="text-base leading-[1.55] text-body">
                 When a product has more than one flagged ingredient, the strictest one decides. Any haram ingredient
@@ -117,22 +117,22 @@ export default function HowVerdictsWork() {
           </div>
         </section>
 
-        <section className="px-6 py-[88px]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-7">
+        <section className="px-6 py-14 md:py-20">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
             <h2 className={h2}>When a product is doubtful</h2>
             <ol>
               {STEPS.map(({ title, text }, i) => (
-                <li key={title} className="relative flex gap-5 pb-7">
+                <li key={title} className="relative flex gap-4 pb-6">
                   {i < STEPS.length - 1 && (
-                    <span aria-hidden="true" className="absolute top-12 -bottom-2 left-[21px] w-0.5 bg-note-border" />
+                    <span aria-hidden="true" className="absolute top-11 -bottom-1 left-[19px] w-0.5 bg-note-border" />
                   )}
                   <span
                     aria-hidden="true"
-                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-persimmon font-display text-xl font-extrabold"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-persimmon font-display text-lg font-extrabold"
                   >
                     {i + 1}
                   </span>
-                  <div className="flex flex-col gap-1.5 pt-2">
+                  <div className="flex flex-col gap-1 pt-1.5">
                     <h3 className={h3}>{title}</h3>
                     <p className="max-w-[40rem] text-base leading-[1.6] text-body">{text}</p>
                   </div>
@@ -145,13 +145,13 @@ export default function HowVerdictsWork() {
           </div>
         </section>
 
-        <section className="bg-white px-6 py-[88px]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-7">
+        <section className="bg-white px-6 py-14 md:py-20">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
             <h2 className={h2}>Where AI is used</h2>
             <div className={grid}>
               {AI_LISTS.map(({ title, icon: Icon, marker, items }) => (
-                <div key={title} className="flex flex-col gap-4 rounded-card-lg bg-oat p-7">
-                  <h3 className="font-display text-2xl font-extrabold">{title}</h3>
+                <div key={title} className="flex flex-col gap-4 rounded-card-lg bg-oat p-6">
+                  <h3 className={h3}>{title}</h3>
                   <ul className="flex flex-col gap-3">
                     {items.map((item) => (
                       <li key={item} className="flex items-start gap-3">
@@ -168,8 +168,8 @@ export default function HowVerdictsWork() {
           </div>
         </section>
 
-        <section className="px-6 py-[88px]">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-10">
+        <section className="px-6 py-14 md:py-20">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-8">
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
               <h2 className={h2}>Keeping verdicts current</h2>
               <p className={lead}>
@@ -200,8 +200,8 @@ export default function HowVerdictsWork() {
           </div>
         </section>
 
-        <section className="bg-white px-6 py-[88px]">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-10">
+        <section className="bg-white px-6 py-14 md:py-20">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-8">
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
               <h2 className={h2}>When scholars differ</h2>
               <p className={lead}>
@@ -218,11 +218,11 @@ export default function HowVerdictsWork() {
           </div>
         </section>
 
-        <section className="px-6 py-[88px]">
+        <section className="px-6 py-14 md:py-20">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-5">
             <h2 className={h2}>Who reviews the list</h2>
             {/* placeholder: the team fills in the reviewing scholars or organization */}
-            <div className="rounded-card-lg border-2 border-dashed border-field p-8 text-lg leading-[1.6] text-body">
+            <div className="rounded-card-lg border-2 border-dashed border-field p-6 text-[17px] leading-[1.6] text-body">
               [Names of the scholars or the organization who review the ingredient list, and how to contact them.]
             </div>
           </div>

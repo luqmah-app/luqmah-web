@@ -169,7 +169,7 @@ export default function ReviewReplyPage() {
           <>
             <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-1.5">
-                <h1 className="font-display text-4xl leading-[1.1] font-extrabold break-words">
+                <h1 className="font-display text-[length:clamp(1.75rem,1.4rem+0.8vw,2rem)] leading-[1.15] font-extrabold break-words">
                   {reply.productName || "Unnamed product"}
                 </h1>
                 <p className="text-[15px] break-words text-muted">

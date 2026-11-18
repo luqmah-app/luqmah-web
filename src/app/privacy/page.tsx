@@ -5,8 +5,8 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy | Luqmah" };
 
-const H2 = "mt-14 font-display text-[length:clamp(2rem,4vw,2.75rem)] leading-[1.1] font-extrabold text-ink";
-const H3 = "mt-8 font-display text-[22px] leading-[1.2] font-extrabold text-ink";
+const H2 = "mt-12 font-display text-[length:clamp(1.625rem,1.2rem+0.8vw,2rem)] leading-[1.15] font-extrabold text-ink";
+const H3 = "mt-7 font-display text-xl leading-[1.25] font-extrabold text-ink";
 const LIST = "mt-4 list-disc space-y-2 pl-6 marker:text-muted";
 
 function EmailUs({ lead }: { lead: string }) {
@@ -29,13 +29,13 @@ export default function Privacy() {
   return (
     <div className="flex flex-1 flex-col bg-oat text-ink">
       <SiteHeader />
-      <main className="px-6 pt-[72px] pb-[88px]">
+      <main className="px-6 pt-12 pb-14 md:pt-16 md:pb-20">
         <article className="mx-auto max-w-[1200px]">
-          <div className="max-w-[42rem] text-lg leading-[1.6] text-body">
-            <h1 className="font-display text-[length:clamp(2.5rem,5.5vw,4rem)] leading-[1.05] font-extrabold text-ink">
+          <div className="max-w-[42rem] text-[17px] leading-[1.65] text-body">
+            <h1 className="font-display text-[length:clamp(2.125rem,1.2rem+2.4vw,3.25rem)] leading-[1.08] font-extrabold text-ink">
               Privacy policy
             </h1>
-            <p className="mt-5 text-[15px] text-muted">Last updated: November 8, 2026</p>
+            <p className="mt-3 text-[15px] text-muted">Last updated: November 8, 2026</p>
             <p className="mt-5">
               Luqmah (&ldquo;we&rdquo;) is an app that checks whether packaged foods are halal. This
               policy explains what we collect when you use the Luqmah app and website, why, and what
