@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const footerLink =
@@ -21,12 +22,10 @@ export function SiteFooter() {
           <Link href="/privacy" className={footerLink}>
             Privacy policy
           </Link>
-          {/* placeholder: no terms page yet */}
-          <a href="#" className={footerLink}>
+          <Link href="/terms" className={footerLink}>
             Terms of use
-          </a>
-          {/* placeholder: no contact page or address yet */}
-          <a href="#" className={footerLink}>
+          </Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={footerLink}>
             Contact
           </a>
           {/* Not in the design: our own entry point to the admin pages. */}

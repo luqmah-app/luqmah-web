@@ -29,7 +29,7 @@ describe("Privacy", () => {
     const { container } = render(<Privacy />);
 
     expect(screen.getAllByText(/Contact details will be added before launch\./).length).toBeGreaterThan(0);
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(container.querySelector('article a[href^="mailto:"]')).toBeNull();
     expect(container.textContent).not.toContain("[");
   });
 });
