@@ -35,7 +35,7 @@ export default function Privacy() {
             <h1 className="font-display text-[length:clamp(2.125rem,1.2rem+2.4vw,3.25rem)] leading-[1.08] font-extrabold text-ink">
               Privacy policy
             </h1>
-            <p className="mt-3 text-[15px] text-muted">Last updated: November 8, 2026</p>
+            <p className="mt-3 text-[15px] text-muted">Last updated: November 19, 2026</p>
             <p className="mt-5">
               Luqmah (&ldquo;we&rdquo;) is an app that checks whether packaged foods are halal. This
               policy explains what we collect when you use the Luqmah app and website, why, and what
@@ -133,7 +133,8 @@ export default function Privacy() {
               <li>You can use Luqmah without an account.</li>
               <li>You can turn off notifications in your phone settings.</li>
               <li>
-                <EmailUs lead="To delete your account and its data" />
+                You can delete your account in the app, under Settings, then Delete account. This removes your
+                sign-in, lookup history, followed products and push notification ID right away.
               </li>
             </ul>
 
