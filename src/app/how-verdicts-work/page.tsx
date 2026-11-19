@@ -217,16 +217,6 @@ export default function HowVerdictsWork() {
             </div>
           </div>
         </section>
-
-        <section className="px-6 py-14 md:py-20">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-5">
-            <h2 className={h2}>Who reviews the list</h2>
-            {/* placeholder: the team fills in the reviewing scholars or organization */}
-            <div className="rounded-card-lg border-2 border-dashed border-field p-6 text-[17px] leading-[1.6] text-body">
-              [Names of the scholars or the organization who review the ingredient list, and how to contact them.]
-            </div>
-          </div>
-        </section>
       </main>
       <SiteFooter />
     </div>

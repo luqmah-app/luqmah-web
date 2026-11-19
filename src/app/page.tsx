@@ -5,7 +5,6 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Heart,
   Info,
   Mail,
   Scale,
@@ -15,15 +14,10 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { Button } from "@/components/ui/Button";
 import { IngredientChip } from "@/components/ui/IngredientChip";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { VERDICT } from "@/components/ui/verdict";
 import { VerdictBanner } from "@/components/ui/VerdictBanner";
-
-const APP_STORE_URL = "#"; // placeholder: App Store listing not live yet
-const GOOGLE_PLAY_URL = "#"; // placeholder: Google Play listing not live yet
-const DONATE_URL = "#"; // placeholder: donation provider not decided yet
 
 const h2 = "font-display text-[length:clamp(1.75rem,1.2rem+1.2vw,2.25rem)] leading-[1.15] font-extrabold";
 const h3 = "font-display text-xl leading-[1.25] font-extrabold";
@@ -158,17 +152,19 @@ export default function Home() {
                 Luqmah checks whether packaged food sold in the US is halal. Scan a barcode to see the verdict and
                 the ingredients behind it.
               </p>
-              <div id="download" className="flex flex-wrap gap-3">
-                <Button href={APP_STORE_URL}>
+              <div
+                id="download"
+                className="inline-flex items-center gap-3 self-start rounded-card bg-white px-5 py-4 shadow-[inset_0_0_0_1.5px_var(--lq-field-border)]"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-peach">
                   <Smartphone size={20} aria-hidden="true" />
-                  Download for iPhone
-                </Button>
-                <Button href={GOOGLE_PLAY_URL} variant="secondary">
-                  <Smartphone size={20} aria-hidden="true" />
-                  Download for Android
-                </Button>
+                </span>
+                <div className="flex flex-col">
+                  <p className="font-display text-lg leading-tight font-extrabold">Coming soon</p>
+                  <p className="text-[15px] text-body">The Luqmah app for iPhone and Android.</p>
+                </div>
               </div>
-              <p className="text-sm text-muted">No ads. Built by volunteers and funded by donations.</p>
+              <p className="text-sm text-muted">Free, with no ads. Built by volunteers.</p>
             </div>
             {/* zoom (not transform) so the layout box shrinks too; smaller on short laptop screens */}
             <div className="flex min-w-0 justify-center [zoom:0.72] lg:[zoom:0.75] [@media(min-width:1024px)_and_(max-height:740px)]:[zoom:0.62]">
@@ -218,22 +214,6 @@ export default function Home() {
               Read how verdicts work
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
-          </div>
-        </section>
-
-        <section id="donate" className="bg-ink px-6 py-14 text-oat md:py-16">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8">
-            <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3.5">
-              <h2 className={h2}>Free, with no ads</h2>
-              <p className="max-w-[40rem] text-[17px] leading-[1.6] text-on-dark-body">
-                Luqmah is built by volunteers and funded by donations. Your support pays for the servers and the
-                emails we send to manufacturers.
-              </p>
-            </div>
-            <Button href={DONATE_URL}>
-              <Heart size={20} aria-hidden="true" />
-              Donate
-            </Button>
           </div>
         </section>
       </main>

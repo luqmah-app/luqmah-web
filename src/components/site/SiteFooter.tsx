@@ -11,8 +11,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3.5">
           <Logo variant="reverse" />
           <p className="max-w-[24rem] text-[15px] leading-[1.55] text-on-dark-muted">
-            Free halal ingredient checks for packaged food in the US. Built by volunteers and funded by
-            donations.
+            Free halal ingredient checks for packaged food in the US. Built by volunteers.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
