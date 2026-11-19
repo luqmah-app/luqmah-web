@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>You are invited to Luqmah</title>
+</head>
+<body style="margin:0; padding:0; background-color:#FFF3E6;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFF3E6" style="background-color:#FFF3E6;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%;">
+          <tr>
+            <td style="padding:0 0 20px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="vertical-align:middle;"><img src="https://luqmah.app/icon-192.png" width="48" height="48" alt="Luqmah" style="display:block; border:0; border-radius:12px;"></td>
+                  <td style="vertical-align:middle; padding-left:12px; font-family:Arial, Helvetica, sans-serif; font-size:24px; font-weight:bold; color:#2A1810;">Luqmah</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:16px; padding:32px 28px;">
+              <h1 style="margin:0 0 16px 0; font-family:Arial, Helvetica, sans-serif; font-size:26px; font-weight:bold; line-height:32px; color:#2A1810;">You are invited to Luqmah</h1>
+              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#2A1810;">You have been invited to join Luqmah. Accept the invite to set up your account.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 8px 0;">
+                <tr>
+                  <td align="center" bgcolor="#F25C2A" style="border-radius:999px; background-color:#F25C2A;">
+                    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite" target="_blank" style="display:inline-block; padding:14px 28px; font-family:Arial, Helvetica, sans-serif; font-size:17px; font-weight:bold; line-height:20px; color:#2A1810; text-decoration:none; border-radius:999px;">Accept invite</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:20px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:21px; color:#6B5448;">If the button does not work, copy this link into your browser:<br><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite" target="_blank" style="color:#C93F12; text-decoration:underline; word-break:break-all;">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite</a></p>
+              <p style="margin:24px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:21px; color:#6B5448;">If you did not ask for this, you can ignore this email.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 8px 0 8px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#6B5448;">
+              <p style="margin:0 0 6px 0;">Luqmah &middot; Halal ingredient checks for packaged food in the US</p>
+              <p style="margin:0 0 6px 0;">Questions? Email <a href="mailto:support@luqmah.app" style="color:#C93F12; text-decoration:underline;">support@luqmah.app</a></p>
+              <p style="margin:0;">You got this email because of an action on luqmah.app or in the Luqmah app.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
