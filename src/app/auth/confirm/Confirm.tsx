@@ -26,7 +26,8 @@ export function Confirm() {
     started.current = true;
     supabase.auth.verifyOtp({ token_hash: tokenHash, type }).then(({ error }) => {
       if (error) setStatus("failed");
-      else if (type === "recovery") router.replace("/reset-password");
+      // invited users have no password yet, so they set one the same way as a reset
+      else if (type === "recovery" || type === "invite") router.replace("/reset-password");
       else setStatus("confirmed");
     });
   }, [tokenHash, type, router]);

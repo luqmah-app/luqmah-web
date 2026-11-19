@@ -21,7 +21,7 @@ beforeEach(() => {
 });
 
 describe("Confirm", () => {
-  it.each(["signup", "invite", "magiclink", "email", "email_change"])(
+  it.each(["signup", "magiclink", "email", "email_change"])(
     "confirms a %s link",
     async (type) => {
       search = `token_hash=abc&type=${type}`;
@@ -33,8 +33,8 @@ describe("Confirm", () => {
     },
   );
 
-  it("sends a recovery link on to /reset-password", async () => {
-    search = "token_hash=abc&type=recovery";
+  it.each(["recovery", "invite"])("sends a %s link on to /reset-password", async (type) => {
+    search = `token_hash=abc&type=${type}`;
     verifyOtp.mockResolvedValueOnce({ error: null });
     render(<Confirm />);
     await vi.waitFor(() => expect(replace).toHaveBeenCalledWith("/reset-password"));
