@@ -27,7 +27,7 @@ const grid = "grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-
 const DIFFERENT: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: BookOpen,
-    title: "Scholar-reviewed, not AI-guessed",
+    title: "Organic intelligence first. AI is only a tool.",
     text: "Every verdict comes from an ingredient list curated by scholars. No AI decides whether your food is halal.",
   },
   {

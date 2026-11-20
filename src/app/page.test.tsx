@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import Home from "./page";
 
 const DIFFERENT = [
-  "Scholar-reviewed, not AI-guessed",
+  "Organic intelligence first. AI is only a tool.",
   "Honest about uncertainty",
   "The reason, not just the answer",
   "We go to the source",
