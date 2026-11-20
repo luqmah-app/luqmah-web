@@ -38,7 +38,7 @@ We do not sell your data and do not use it for advertising.
 ## Who we share it with
 We use these services to run Luqmah. Each only gets what it needs:
 - **Supabase:** account sign-in and our database.
-- **Render:** hosts our server.
+- **OVHcloud:** hosts our servers.
 - **Resend:** sends emails, such as verdict updates.
 - **Firebase (Google):** sends push notifications.
 - **Open Food Facts:** we look up product details by barcode. Only the barcode is sent.

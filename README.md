@@ -20,7 +20,7 @@ scholars a place to review manufacturer replies, outreach and contacts.
 
    - `NEXT_PUBLIC_SUPABASE_URL`: the Supabase project URL.
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the Supabase anon (public) key.
-   - `NEXT_PUBLIC_API_BASE_URL`: the backend URL. Defaults to `https://luqmah-backend.onrender.com`.
+   - `NEXT_PUBLIC_API_BASE_URL`: the backend URL. Defaults to `https://api.luqmah.app`.
 
    Never commit `.env.local`.
 
@@ -31,10 +31,13 @@ scholars a place to review manufacturer replies, outreach and contacts.
 - `npm run lint`: run ESLint.
 - `npm run build`: production build. Run it with `npm start`.
 
-## Before launch
+## Deploy
 
-- Set `CONTACT_EMAIL` in `src/lib/site.ts`. It is empty for now.
-- Add the site's domain to `FRONTEND_URL` on Render, so the backend allows it (CORS).
-- Add the domain to the Supabase Auth Site URL and redirect list, including
-  `<domain>/admin/reset-password`.
-- Make sure the host runs Node 22 or newer.
+Live at https://luqmah.app. It runs in Docker on the same OVH VPS as the backend (setup in
+`luqmah-backend/deploy/README.md`). Every push to `main` runs the tests and redeploys.
+
+- The backend's `FRONTEND_URL` is `https://luqmah.app` (CORS).
+- Supabase Auth Site URL is `https://luqmah.app`; the redirect list includes
+  `https://luqmah.app/admin/reset-password`.
+- Account emails link to `/auth/confirm`. The Supabase email templates are in
+  `docs/email-templates/supabase/`.

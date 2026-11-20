@@ -99,9 +99,6 @@ export default function Privacy() {
                 <strong>OVHcloud:</strong> hosts our servers.
               </li>
               <li>
-                <strong>Cloudflare:</strong> network protection and delivery.
-              </li>
-              <li>
                 <strong>Resend:</strong> sends emails, such as verdict updates.
               </li>
               <li>

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js, React, TypeScript, Tailwind CSS (user's choice). Hosting undecided; keep the build host-agnostic. Talks to the existing Spring Boot backend (`luqmah-backend.onrender.com`) and the same Supabase Auth accounts as the mobile app.
+Next.js, React, TypeScript, Tailwind CSS (user's choice). Runs in Docker on the OVH VPS at luqmah.app; keep the build host-agnostic. Talks to the Spring Boot backend (`api.luqmah.app`) and the same Supabase Auth accounts as the mobile app.
 
 ## Users
 
