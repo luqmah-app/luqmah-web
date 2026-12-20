@@ -4,6 +4,12 @@ Marketing site and admin console for Luqmah, a halal food barcode scanner. Shopp
 Luqmah mobile app to scan products. This site explains how verdicts work and gives admins and
 scholars a place to review manufacturer replies, outreach and contacts.
 
+![Admin console: sign in, review a manufacturer reply with the AI suggestion, approve it, then open Outreach](docs/demo/admin-demo.gif)
+
+*Admin console, recorded locally with sample data.*
+
+![Public site: homepage and How verdicts work](docs/demo/site-demo.gif)
+
 ## Requirements
 
 - Node 22 or newer. `@supabase/supabase-js` 2.119 requires Node 22+.
