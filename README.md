@@ -1,4 +1,4 @@
-# Luqmah website
+# 🌐 Luqmah website
 
 Marketing site and admin console for Luqmah, a halal food barcode scanner. Shoppers use the
 Luqmah mobile app to scan products. This site explains how verdicts work and gives admins and
@@ -10,11 +10,11 @@ scholars a place to review manufacturer replies, outreach and contacts.
 
 ![Public site: homepage and How verdicts work](docs/demo/site-demo.gif)
 
-## Requirements
+## ✅ Requirements
 
 - Node 22 or newer. `@supabase/supabase-js` 2.119 requires Node 22+.
 
-## Setup
+## 🚀 Setup
 
 1. Install dependencies:
 
@@ -30,14 +30,14 @@ scholars a place to review manufacturer replies, outreach and contacts.
 
    Never commit `.env.local`.
 
-## Commands
+## ⌨️ Commands
 
 - `npm run dev`: start the dev server on http://localhost:3000.
 - `npm test`: run the tests (Vitest).
 - `npm run lint`: run ESLint.
 - `npm run build`: production build. Run it with `npm start`.
 
-## Deploy
+## ☁️ Deploy
 
 Live at https://luqmah.app. It runs in Docker on the same OVH VPS as the backend (setup in
 `luqmah-backend/deploy/README.md`). Every push to `main` runs the tests and redeploys.
